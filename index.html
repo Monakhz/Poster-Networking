@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundraising Networking Canvas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --sand:#F5EFE6;--sand-mid:#EDE3D5;--sand-dark:#D9CCBA;
+  --clay:#B07D5B;--clay-dark:#8A5E40;--rust:#C05C3A;--rust-pale:#F5DDD4;
+  --sage:#5A7A6A;--sage-pale:#D9EAE1;
+  --ink:#2A2118;--ink-mid:#5C4F42;--ink-light:#9C8E82;
+  --white:#FDFAF6;--radius:14px;--shadow:0 2px 16px rgba(42,33,24,.09);
+}
+
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;}
+
+/* HEADER */
+.header{background:var(--clay-dark);color:var(--white);padding:16px 20px 12px;position:sticky;top:0;z-index:100;}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.header h1{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400;line-height:1.2;}
+.header-sub{font-size:10px;opacity:.7;margin-top:2px;}
+.step-pill{font-size:11px;font-weight:600;background:rgba(255,255,255,.15);border-radius:99px;padding:4px 11px;white-space:nowrap;flex-shrink:0;}
+.prog-track{height:4px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:12px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--sand-mid);border-radius:99px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+.section-strip{background:var(--sand-mid);border-bottom:1px solid var(--sand-dark);padding:7px 20px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--clay-dark);}
+
+/* FRAME */
+.frame-wrap{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 18px 24px;max-width:580px;width:100%;margin:0 auto;}
+.frame{display:none;width:100%;animation:fadeUp .28s ease both;}
+.frame.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* TYPOGRAPHY */
+.q-label{font-family:'DM Serif Display',serif;font-size:21px;color:var(--ink);line-height:1.35;margin-bottom:7px;}
+.q-sub{font-size:13px;color:var(--ink-mid);line-height:1.55;margin-bottom:20px;}
+.research-pill{display:inline-flex;align-items:center;gap:6px;background:var(--sand-mid);border:1px solid var(--sand-dark);border-radius:99px;padding:5px 13px;font-size:11px;color:var(--clay-dark);font-weight:500;margin-bottom:18px;text-decoration:none;}
+.research-pill:hover{background:var(--sand-dark);}
+
+/* CHOICES */
+.choices{display:flex;flex-direction:column;gap:9px;}
+.choice-btn{width:100%;text-align:left;background:var(--white);border:2px solid var(--sand-dark);border-radius:var(--radius);padding:13px 17px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink-mid);cursor:pointer;transition:border-color .16s,background .16s,color .16s;font-weight:500;line-height:1.4;}
+.choice-btn:hover{border-color:var(--clay);color:var(--ink);}
+.choice-btn.selected{background:var(--clay-dark);border-color:var(--clay-dark);color:var(--white);}
+
+/* LANGUAGE SCREEN */
+.lang-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;gap:16px;padding:40px 20px;}
+.lang-title{font-family:'DM Serif Display',serif;font-size:26px;text-align:center;color:var(--ink);margin-bottom:8px;}
+.lang-sub{font-size:14px;color:var(--ink-mid);text-align:center;margin-bottom:16px;}
+.lang-btn{width:100%;max-width:320px;display:flex;align-items:center;gap:14px;background:var(--white);border:2px solid var(--sand-dark);border-radius:var(--radius);padding:16px 20px;font-size:16px;font-family:'DM Sans',sans-serif;color:var(--ink-mid);cursor:pointer;font-weight:600;transition:all .16s;}
+.lang-btn:hover{border-color:var(--clay);color:var(--ink);}
+.lang-btn .flag{font-size:28px;}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:9px;}
+.chip-btn{padding:10px 16px;border:2px solid var(--sand-dark);border-radius:99px;font-size:13px;font-weight:500;cursor:pointer;background:var(--white);color:var(--ink-mid);font-family:'DM Sans',sans-serif;transition:all .16s;}
+.chip-btn:hover{border-color:var(--clay);color:var(--ink);}
+.chip-btn.selected{background:var(--clay-dark);border-color:var(--clay-dark);color:var(--white);}
+
+/* SLIDER BAR */
+.slider-bar-wrap{margin:8px 0 16px;}
+.slider-bar-labels{display:flex;justify-content:space-between;margin-bottom:6px;font-size:11px;color:var(--ink-light);font-weight:500;}
+.slider-bar-track{position:relative;height:8px;background:var(--sand-dark);border-radius:99px;cursor:pointer;}
+.slider-bar-fill{position:absolute;left:0;top:0;height:100%;background:var(--clay-dark);border-radius:99px;transition:width .2s;}
+.slider-bar-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;background:var(--clay-dark);border-radius:50%;border:3px solid var(--white);box-shadow:0 2px 8px rgba(138,94,64,.4);cursor:grab;transition:left .2s;user-select:none;}
+.slider-bar-steps{display:flex;justify-content:space-between;margin-top:10px;}
+.slider-bar-step{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.slider-bar-step .step-dot{width:8px;height:8px;background:var(--sand-dark);border-radius:50%;}
+.slider-bar-step.active .step-dot{background:var(--clay-dark);}
+.slider-bar-step .step-lbl{font-size:10px;color:var(--ink-light);font-weight:500;text-align:center;line-height:1.2;}
+.slider-val-display{text-align:center;margin-top:14px;font-family:'DM Serif Display',serif;font-size:28px;color:var(--clay-dark);}
+.slider-val-display span{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink-light);}
+
+/* NETWORK CIRCLE */
+.net-circle-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;padding:10px 0;}
+.net-circle-svg{cursor:pointer;user-select:none;}
+.net-circle-hint{font-size:12px;color:var(--ink-light);text-align:center;}
+.net-size-display{font-family:'DM Serif Display',serif;font-size:36px;color:var(--clay-dark);text-align:center;}
+.net-size-lbl{font-size:12px;color:var(--ink-light);text-align:center;margin-top:2px;}
+
+/* RANGE SLIDER fallback */
+.range-slider{-webkit-appearance:none;width:100%;height:6px;border-radius:99px;background:var(--sand-dark);outline:none;cursor:pointer;margin:8px 0;}
+.range-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--clay-dark);cursor:pointer;box-shadow:0 2px 8px rgba(138,94,64,.35);}
+.range-slider::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--clay-dark);border:none;cursor:pointer;}
+.slider-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-light);font-weight:500;margin-top:4px;}
+
+/* TEXT FIELD */
+.text-field{width:100%;background:var(--white);border:2px solid var(--sand-dark);border-radius:var(--radius);padding:13px 17px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);outline:none;transition:border-color .2s;resize:none;}
+.text-field:focus{border-color:var(--clay);}
+.text-field::placeholder{color:var(--ink-light);}
+.field-label{font-size:12px;font-weight:600;color:var(--ink-light);margin-bottom:5px;display:block;}
+
+/* SUB-QUESTIONS */
+.sub-q{margin-top:18px;padding-top:18px;border-top:1px solid var(--sand-dark);}
+.sub-q-label{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px;}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1.5px solid var(--sand-dark);}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;}
+.tbl th{background:var(--clay-dark);color:var(--white);padding:10px 12px;text-align:left;font-weight:600;font-size:11px;}
+.tbl td{padding:7px 9px;border-bottom:1px solid var(--sand-mid);background:var(--white);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:nth-child(even) td{background:var(--sand);}
+.tbl input,.tbl select{width:100%;border:1.5px solid var(--sand-dark);border-radius:7px;padding:6px 8px;font-size:12px;font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);outline:none;}
+.tbl input:focus,.tbl select:focus{border-color:var(--clay);}
+.add-row{width:100%;margin-top:9px;padding:10px;background:transparent;border:2px dashed var(--sand-dark);border-radius:var(--radius);color:var(--clay-dark);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .16s,border-color .16s;}
+.add-row:hover{background:var(--sand-mid);border-color:var(--clay);}
+
+/* PIPELINE */
+.pipe-entry{background:var(--white);border:1.5px solid var(--sand-dark);border-radius:var(--radius);padding:15px;margin-bottom:11px;}
+.pipe-title{font-size:11px;font-weight:700;color:var(--clay-dark);text-transform:uppercase;letter-spacing:.06em;margin-bottom:11px;}
+.field-row{display:flex;gap:9px;margin-bottom:9px;flex-wrap:wrap;}
+.field-col{flex:1;min-width:100px;}
+.field-col label{font-size:11px;font-weight:600;color:var(--ink-light);display:block;margin-bottom:3px;}
+.field-col input,.field-col select{width:100%;border:1.5px solid var(--sand-dark);border-radius:8px;padding:8px 11px;font-size:12px;font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);outline:none;}
+.field-col input:focus,.field-col select:focus{border-color:var(--clay);background:var(--white);}
+
+/* ALERT */
+.alert-box{border-radius:10px;padding:12px 15px;font-size:12px;line-height:1.55;margin-top:16px;display:none;}
+.alert-box.show{display:block;}
+.alert-warn{background:var(--rust-pale);border-left:3px solid var(--rust);color:#6B2B18;}
+.alert-ok{background:var(--sage-pale);border-left:3px solid var(--sage);color:#2E4F3A;}
+.alert-info{background:var(--sand-mid);border-left:3px solid var(--clay);color:var(--clay-dark);}
+.alert-box .ref-link{font-size:11px;display:inline-block;margin-top:5px;color:var(--clay-dark);text-decoration:underline;}
+
+/* TIP */
+.tip-box{background:var(--sand-mid);border-radius:10px;padding:11px 14px;font-size:12px;color:var(--clay-dark);margin-top:14px;font-style:italic;line-height:1.5;}
+
+/* NAV */
+.nav-row{display:flex;gap:9px;margin-top:28px;width:100%;}
+.btn-back{flex:0 0 auto;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:var(--white);color:var(--ink-mid);border:2px solid var(--sand-dark);border-radius:var(--radius);font-size:18px;cursor:pointer;transition:border-color .16s,color .16s;}
+.btn-back:hover{border-color:var(--clay);color:var(--clay-dark);}
+.btn-next{flex:1;padding:14px 20px;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;background:var(--clay-dark);color:var(--white);transition:opacity .16s,transform .1s;}
+.btn-next:hover{opacity:.88;}
+.btn-next:active{transform:scale(.98);}
+.btn-next:disabled{opacity:.4;cursor:not-allowed;}
+
+/* FINAL PAGE */
+.final-section{background:var(--white);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow);}
+.final-section-title{font-family:'DM Serif Display',serif;font-size:17px;color:var(--clay-dark);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.edit-link{font-size:12px;font-family:'DM Sans',sans-serif;color:var(--clay);text-decoration:underline;cursor:pointer;font-weight:600;}
+
+/* NETWORK MAP SVG FINAL */
+.map-wrap{display:flex;flex-direction:column;align-items:center;padding:10px 0;}
+
+/* READINESS */
+.readiness-ring-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:16px;}
+.readiness-num{font-family:'DM Serif Display',serif;font-size:48px;color:var(--clay-dark);line-height:1;}
+.readiness-lbl{font-size:12px;color:var(--ink-light);margin-top:4px;}
+
+/* TIPS */
+.tip-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--sand-mid);}
+.tip-item:last-child{border-bottom:none;}
+.tip-num{width:22px;height:22px;background:var(--clay-dark);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.tip-text{font-size:13px;color:var(--ink-mid);line-height:1.5;}
+.tip-ref{font-size:11px;color:var(--clay);font-style:italic;}
+
+/* TODO */
+.todo-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--sand-mid);}
+.todo-item:last-child{border-bottom:none;}
+.todo-cb{width:18px;height:18px;border:2px solid var(--sand-dark);border-radius:4px;flex-shrink:0;margin-top:2px;cursor:pointer;appearance:none;-webkit-appearance:none;background:var(--white);transition:background .16s,border-color .16s;}
+.todo-cb:checked{background:var(--clay-dark);border-color:var(--clay-dark);}
+.todo-lbl{font-size:13px;color:var(--ink-mid);line-height:1.5;}
+
+/* EXPORT BUTTONS */
+.export-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;}
+.exp-btn{flex:1;min-width:100px;padding:12px;border-radius:var(--radius);font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;border:2px solid var(--clay-dark);background:transparent;color:var(--clay-dark);transition:background .16s,color .16s;}
+.exp-btn:hover{background:var(--clay-dark);color:var(--white);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:11px 20px;border-radius:99px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:opacity .26s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(42,33,24,.3);}
+.toast.show{opacity:1;}
+
+@media(max-width:480px){.q-label{font-size:18px;}.frame-wrap{padding:22px 14px 20px;}}
+</style>
+</head>
+<body>
+
+<!-- ═══ LANGUAGE SCREEN ═══════════════════════════════ -->
+<div id="lang-screen" class="lang-screen">
+  <div class="q-label lang-title">Choose your language</div>
+  <div class="q-sub lang-sub">Select the language for this canvas</div>
+  <button class="lang-btn" onclick="setLang('en')"><span class="flag">🇬🇧</span> English</button>
+  <button class="lang-btn" onclick="setLang('de')"><span class="flag">🇩🇪</span> Deutsch</button>
+  <button class="lang-btn" onclick="setLang('es')"><span class="flag">🇪🇸</span> Español</button>
+</div>
+
+<!-- ═══ MAIN APP ═══════════════════════════════════════ -->
+<div id="app" style="display:none;flex-direction:column;flex:1;">
+  <div class="header">
+    <div class="header-row">
+      <div><h1 id="h-title">Fundraising Networking Canvas</h1><div class="header-sub" id="h-sub">Brandenburg University of Technology Cottbus–Senftenberg</div></div>
+      <div class="step-pill" id="stepPill">1 / 25</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div class="section-strip" id="sectionStrip"></div>
+
+  <div class="frame-wrap" id="frameWrap">
+
+    <!-- F0: Pronouns -->
+    <div class="frame" id="f0" data-sec="s_about">
+      <div class="q-label" data-t="q_pronouns"></div>
+      <div class="q-sub" data-t="q_pronouns_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'pronouns','she')" data-t="opt_she"></button>
+        <button class="choice-btn" onclick="pick(this,'pronouns','he')" data-t="opt_he"></button>
+        <button class="choice-btn" onclick="pick(this,'pronouns','they')" data-t="opt_they"></button>
+        <button class="choice-btn" onclick="pick(this,'pronouns','prefer_not')" data-t="opt_prefer_not"></button>
+      </div>
+      <div class="nav-row"><button class="btn-next" id="nx0" onclick="goNext()" disabled data-t="btn_continue"></button></div>
+    </div>
+
+    <!-- F1: Role -->
+    <div class="frame" id="f1" data-sec="s_about">
+      <div class="q-label" data-t="q_role"></div>
+      <div class="q-sub" data-t="q_role_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pickRole(this,'founder')" data-t="opt_role_founder"></button>
+        <button class="choice-btn" onclick="pickRole(this,'support')" data-t="opt_role_support"></button>
+        <button class="choice-btn" onclick="pickRole(this,'university')" data-t="opt_role_university"></button>
+        <button class="choice-btn" onclick="pickRole(this,'researcher')" data-t="opt_role_researcher"></button>
+        <button class="choice-btn" onclick="pickRole(this,'investor')" data-t="opt_role_investor"></button>
+        <button class="choice-btn" onclick="pickRole(this,'other')" data-t="opt_other"></button>
+      </div>
+      <!-- Sub-questions shown dynamically -->
+      <div id="role-sub" style="display:none;" class="sub-q">
+        <div id="role-sub-content"></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx1" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F2: Fundraising goal -->
+    <div class="frame" id="f2" data-sec="s_about">
+      <div class="q-label" data-t="q_goal"></div>
+      <div class="q-sub" data-t="q_goal_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'goal','yes');showAl('al-goal','ok')" data-t="opt_goal_yes"></button>
+        <button class="choice-btn" onclick="pick(this,'goal','vague');showAl('al-goal','warn')" data-t="opt_goal_vague"></button>
+        <button class="choice-btn" onclick="pick(this,'goal','no');showAl('al-goal','warn')" data-t="opt_goal_no"></button>
+      </div>
+      <div class="alert-box alert-warn" id="al-goal">
+        <span data-t="al_goal_warn"></span>
+        <a href="https://doi.org/10.1016/j.jbusvent.2020.106070" target="_blank" class="ref-link">Hor et al. (2021)</a>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx2" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F3: Pitch deck -->
+    <div class="frame" id="f3" data-sec="s_ready">
+      <a class="research-pill" href="https://doi.org/10.1016/j.jbusvent.2020.106070" target="_blank">Hor et al., 2021</a>
+      <div class="q-label" data-t="q_deck"></div>
+      <div class="q-sub" data-t="q_deck_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'deck','yes');showAl('al-deck','ok')" data-t="opt_deck_yes"></button>
+        <button class="choice-btn" onclick="pick(this,'deck','draft');showAl('al-deck','info')" data-t="opt_deck_draft"></button>
+        <button class="choice-btn" onclick="pick(this,'deck','no');showAl('al-deck','warn')" data-t="opt_deck_no"></button>
+      </div>
+      <div class="alert-box" id="al-deck"><span data-t="al_deck_warn"></span></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx3" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F4: Investor longlist -->
+    <div class="frame" id="f4" data-sec="s_ready">
+      <div class="q-label" data-t="q_longlist"></div>
+      <div class="q-sub" data-t="q_longlist_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'longlist','yes')" data-t="opt_longlist_yes"></button>
+        <button class="choice-btn" onclick="pick(this,'longlist','partial')" data-t="opt_longlist_partial"></button>
+        <button class="choice-btn" onclick="pick(this,'longlist','no')" data-t="opt_longlist_no"></button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx4" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F5: Pitch confidence -->
+    <div class="frame" id="f5" data-sec="s_ready">
+      <a class="research-pill" href="https://doi.org/10.5465/amj.2016.1198" target="_blank">Kanze et al., 2018</a>
+      <div class="q-label" data-t="q_pitch"></div>
+      <div class="q-sub" data-t="q_pitch_sub"></div>
+      <div class="slider-bar-wrap" id="pitch-bar">
+        <div class="slider-bar-labels"><span data-t="lbl_not_confident"></span><span data-t="lbl_very_confident"></span></div>
+        <input type="range" class="range-slider" min="1" max="5" value="3" oninput="rangeChange(this,'pitch_conf','val-pitch',['1','2','3','4','5'])">
+        <div class="slider-ends" style="justify-content:center;margin-top:8px;"><span class="slider-val-display" id="val-pitch">3<span style="font-size:14px;font-family:DM Sans"> / 5</span></span></div>
+      </div>
+      <div class="tip-box" data-t="tip_pitch"></div>
+      <div class="alert-box alert-info show" data-t="al_pitch_info"></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx5" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F6: Investor mix awareness -->
+    <div class="frame" id="f6" data-sec="s_target">
+      <a class="research-pill" href="https://doi.org/10.1287/mnsc.2022.4307" target="_blank">Snellman &amp; Solal, 2023</a>
+      <div class="q-label" data-t="q_mix"></div>
+      <div class="q-sub" data-t="q_mix_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'inv_mix','mixed');showAl('al-mix','ok')" data-t="opt_mix_yes"></button>
+        <button class="choice-btn" onclick="pick(this,'inv_mix','female');showAl('al-mix','warn')" data-t="opt_mix_female"></button>
+        <button class="choice-btn" onclick="pick(this,'inv_mix','no')" data-t="opt_mix_no"></button>
+      </div>
+      <div class="alert-box" id="al-mix"><span data-t="al_mix_warn"></span></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx6" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F7: Stage (founders only) -->
+    <div class="frame" id="f7" data-sec="s_target">
+      <a class="research-pill" href="https://doi.org/10.1016/j.jbusvent.2020.106070" target="_blank">Hor et al., 2021</a>
+      <div class="q-label" data-t="q_stage"></div>
+      <div class="q-sub" data-t="q_stage_sub"></div>
+      <div class="slider-bar-wrap" id="stage-bar-wrap">
+        <div class="slider-bar-steps" id="stage-steps">
+          <div class="slider-bar-step active" data-val="1"><div class="step-dot"></div><div class="step-lbl">Pre-seed</div></div>
+          <div class="slider-bar-step" data-val="2"><div class="step-dot"></div><div class="step-lbl">Seed</div></div>
+          <div class="slider-bar-step" data-val="3"><div class="step-dot"></div><div class="step-lbl">Series A</div></div>
+          <div class="slider-bar-step" data-val="4"><div class="step-dot"></div><div class="step-lbl">Series B</div></div>
+          <div class="slider-bar-step" data-val="5"><div class="step-dot"></div><div class="step-lbl">Series C+</div></div>
+        </div>
+        <div style="position:relative;margin-top:12px;">
+          <input type="range" class="range-slider" min="1" max="5" value="1" id="stage-range" oninput="stageChange(this)">
+        </div>
+        <div style="text-align:center;margin-top:10px;font-family:'DM Serif Display',serif;font-size:22px;color:var(--clay-dark);" id="stage-lbl">Pre-seed</div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx7" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F8: Sector -->
+    <div class="frame" id="f8" data-sec="s_target">
+      <div class="q-label" data-t="q_sector"></div>
+      <div class="q-sub" data-t="q_sector_sub"></div>
+      <div class="chips" id="chips-sector">
+        <button class="chip-btn" onclick="toggleChip(this,'sector','deeptech')" data-t="sec_deeptech"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'sector','saas')" data-t="sec_saas"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'sector','consumer')" data-t="sec_consumer"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'sector','health')" data-t="sec_health"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'sector','climate')" data-t="sec_climate"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'sector','social')" data-t="sec_social"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'sector','fintech')" data-t="sec_fintech"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'sector','other');toggleSectorOther(this)" data-t="opt_other"></button>
+      </div>
+      <div id="sector-other-wrap" style="display:none;margin-top:12px;">
+        <label class="field-label" data-t="lbl_describe_sector"></label>
+        <input type="text" class="text-field" id="sector-other-input" oninput="state.sector_other=this.value">
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx8" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F9: Geography -->
+    <div class="frame" id="f9" data-sec="s_target">
+      <div class="q-label" data-t="q_geo"></div>
+      <div class="q-sub" data-t="q_geo_sub"></div>
+      <div class="chips" id="chips-geo">
+        <button class="chip-btn" onclick="toggleChip(this,'geo','dach')">DACH</button>
+        <button class="chip-btn" onclick="toggleChip(this,'geo','eu')">EU</button>
+        <button class="chip-btn" onclick="toggleChip(this,'geo','uk')">UK</button>
+        <button class="chip-btn" onclick="toggleChip(this,'geo','us')">US</button>
+        <button class="chip-btn" onclick="toggleChip(this,'geo','global')" data-t="geo_global"></button>
+      </div>
+      <div style="margin-top:14px;">
+        <label class="field-label" data-t="lbl_specific_investors"></label>
+        <textarea class="text-field" rows="3" placeholder="" id="geo-notes-input" oninput="state.geo_notes=this.value" data-ph="ph_geo_notes"></textarea>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx9" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F10: Network size circle -->
+    <div class="frame" id="f10" data-sec="s_network">
+      <a class="research-pill" href="https://doi.org/10.1177/0149206313516578" target="_blank">Howell &amp; Nanda, 2024</a>
+      <div class="q-label" data-t="q_netsize"></div>
+      <div class="q-sub" data-t="q_netsize_sub"></div>
+      <div class="net-circle-wrap">
+        <svg id="net-svg" class="net-circle-svg" width="260" height="260" viewBox="0 0 260 260">
+          <circle cx="130" cy="130" r="18" fill="var(--clay-dark)" opacity="1"/>
+          <circle id="net-ring1" cx="130" cy="130" r="38" fill="none" stroke="var(--sand-dark)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+          <circle id="net-ring2" cx="130" cy="130" r="60" fill="none" stroke="var(--sand-dark)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.4"/>
+          <circle id="net-ring3" cx="130" cy="130" r="85" fill="none" stroke="var(--sand-dark)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.3"/>
+          <circle id="net-ring4" cx="130" cy="130" r="110" fill="none" stroke="var(--sand-dark)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.2"/>
+          <circle id="net-active-ring" cx="130" cy="130" r="38" fill="rgba(138,94,64,0.12)" stroke="var(--clay-dark)" stroke-width="2.5"/>
+          <text id="net-ring-lbl" x="130" y="84" text-anchor="middle" font-size="10" fill="var(--clay-dark)" font-family="DM Sans" font-weight="600">~10 people</text>
+        </svg>
+        <input type="range" class="range-slider" min="1" max="5" value="1" id="net-size-range" oninput="netSizeChange(this)" style="max-width:240px;">
+        <div class="slider-ends" style="max-width:240px;width:100%;"><span data-t="net_small"></span><span data-t="net_large"></span></div>
+        <div class="net-size-display" id="net-size-num">~10</div>
+        <div class="net-size-lbl" data-t="lbl_people_in_network"></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx10" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F11: Network warmth -->
+    <div class="frame" id="f11" data-sec="s_network">
+      <a class="research-pill" href="https://doi.org/10.1177/0149206313516578" target="_blank">Scheidgen &amp; Brattström, 2023</a>
+      <div class="q-label" data-t="q_warmth"></div>
+      <div class="q-sub" data-t="q_warmth_sub"></div>
+      <input type="range" class="range-slider" min="1" max="5" value="2" id="warmth-range" oninput="rangeChange(this,'net_warmth','val-warmth',['1','2','3','4','5'])">
+      <div class="slider-ends"><span data-t="lbl_cold"></span><span data-t="lbl_hot"></span></div>
+      <div style="text-align:center;margin-top:10px;" class="slider-val-display" id="val-warmth">2<span style="font-size:14px;font-family:DM Sans"> / 5</span></div>
+      <div class="alert-box alert-info show" data-t="al_warmth_cold" id="al-warmth"></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx11" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F12: Voucher -->
+    <div class="frame" id="f12" data-sec="s_network">
+      <a class="research-pill" href="https://doi.org/10.1177/0149206313516578" target="_blank">Howell &amp; Nanda, 2024</a>
+      <div class="q-label" data-t="q_voucher"></div>
+      <div class="q-sub" data-t="q_voucher_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'voucher','yes');showAl('al-voucher','ok')" data-t="opt_voucher_yes"></button>
+        <button class="choice-btn" onclick="pick(this,'voucher','ask');showAl('al-voucher','info')" data-t="opt_voucher_ask"></button>
+        <button class="choice-btn" onclick="pick(this,'voucher','no');showAl('al-voucher','warn')" data-t="opt_voucher_no"></button>
+      </div>
+      <div class="alert-box" id="al-voucher"><span data-t="al_voucher_tip"></span></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx12" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F13: Credible signals -->
+    <div class="frame" id="f13" data-sec="s_network">
+      <div class="q-label" data-t="q_signals"></div>
+      <div class="q-sub" data-t="q_signals_sub"></div>
+      <div class="tip-box" data-t="tip_signals_def"></div>
+      <div class="chips" id="chips-signals" style="margin-top:14px;">
+        <button class="chip-btn" onclick="toggleChip(this,'signals','revenue')" data-t="sig_revenue"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'signals','customers')" data-t="sig_customers"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'signals','awards')" data-t="sig_awards"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'signals','exit')" data-t="sig_exit"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'signals','accelerator')" data-t="sig_accelerator"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'signals','advisor')" data-t="sig_advisor"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'signals','none')" data-t="sig_none"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'signals','other');toggleSignalOther(this)" data-t="opt_other"></button>
+      </div>
+      <div id="signal-other-wrap" style="display:none;margin-top:12px;">
+        <label class="field-label" data-t="lbl_describe_signal"></label>
+        <input type="text" class="text-field" id="signal-other-input" oninput="state.signal_other=this.value">
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx13" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F14: Bridge contacts (editable after final) -->
+    <div class="frame" id="f14" data-sec="s_network">
+      <div class="q-label" data-t="q_bridges"></div>
+      <div class="q-sub" data-t="q_bridges_sub"></div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="bridges-tbl">
+          <thead>
+            <tr>
+              <th data-t="th_name"></th>
+              <th data-t="th_relation"></th>
+              <th data-t="th_can_intro"></th>
+              <th data-t="th_strength"></th>
+            </tr>
+          </thead>
+          <tbody id="bridges-body">
+            <tr>
+              <td><input type="text" data-ph="ph_name"></td>
+              <td><select id="rel-sel-0"></select></td>
+              <td><input type="text" data-ph="ph_fund"></td>
+              <td><select id="str-sel-0"></select></td>
+            </tr>
+            <tr>
+              <td><input type="text" data-ph="ph_name"></td>
+              <td><select></select></td>
+              <td><input type="text" data-ph="ph_fund"></td>
+              <td><select></select></td>
+            </tr>
+            <tr>
+              <td><input type="text" data-ph="ph_name"></td>
+              <td><select></select></td>
+              <td><input type="text" data-ph="ph_fund"></td>
+              <td><select></select></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="add-row" id="add-bridge-row" onclick="addBridgeRow()">+</button>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx14" onclick="nextFromBridges()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F15: Narrative -->
+    <div class="frame" id="f15" data-sec="s_network">
+      <a class="research-pill" href="https://doi.org/10.5465/amj.2016.1198" target="_blank">Kanze et al., 2018</a>
+      <div class="q-label" data-t="q_narrative"></div>
+      <div class="q-sub" data-t="q_narrative_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'narrative','yes')" data-t="opt_narrative_yes"></button>
+        <button class="choice-btn" onclick="pick(this,'narrative','one')" data-t="opt_narrative_one"></button>
+        <button class="choice-btn" onclick="pick(this,'narrative','no')" data-t="opt_narrative_no"></button>
+      </div>
+      <div class="tip-box" data-t="tip_narrative"></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx15" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F16: Contacted count -->
+    <div class="frame" id="f16" data-sec="s_pipeline">
+      <a class="research-pill" href="https://doi.org/10.1177/0149206313516578" target="_blank">Howell &amp; Nanda, 2024</a>
+      <div class="q-label" data-t="q_contacted"></div>
+      <div class="q-sub" data-t="q_contacted_sub"></div>
+      <input type="range" class="range-slider" min="0" max="30" value="0" oninput="countChange(this,'contacted','val-contacted')">
+      <div class="slider-ends"><span>0</span><span>30+</span></div>
+      <div style="text-align:center;margin-top:10px;" class="slider-val-display" id="val-contacted">0<span style="font-size:14px;font-family:DM Sans" data-t="lbl_investors"></span></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx16" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F17: Outreach method -->
+    <div class="frame" id="f17" data-sec="s_pipeline">
+      <div class="q-label" data-t="q_method"></div>
+      <div class="q-sub" data-t="q_method_sub"></div>
+      <div class="chips" id="chips-method">
+        <button class="chip-btn" onclick="toggleChip(this,'method','cold');checkMethodAl()" data-t="meth_cold"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'method','warm');checkMethodAl()" data-t="meth_warm"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'method','linkedin');checkMethodAl()" data-t="meth_linkedin"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'method','events');checkMethodAl()" data-t="meth_events"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'method','platform');checkMethodAl()" data-t="meth_platform"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'method','none');checkMethodAl()" data-t="meth_none"></button>
+        <button class="chip-btn" onclick="toggleChip(this,'method','other');toggleMethodOther(this)" data-t="opt_other"></button>
+      </div>
+      <div id="method-other-wrap" style="display:none;margin-top:12px;">
+        <label class="field-label" data-t="lbl_describe_method"></label>
+        <input type="text" class="text-field" id="method-other-input" oninput="state.method_other=this.value">
+      </div>
+      <div class="alert-box alert-warn" id="al-method"><span data-t="al_method_cold"></span></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx17" onclick="goNext()" data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F18: Follow-up system -->
+    <div class="frame" id="f18" data-sec="s_pipeline">
+      <div class="q-label" data-t="q_followup"></div>
+      <div class="q-sub" data-t="q_followup_sub"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'followup','crm');showAl('al-followup','ok')" data-t="opt_fu_crm"></button>
+        <button class="choice-btn" onclick="pick(this,'followup','sheet');showAl('al-followup','ok')" data-t="opt_fu_sheet"></button>
+        <button class="choice-btn" onclick="pick(this,'followup','memory');showAl('al-followup','warn')" data-t="opt_fu_memory"></button>
+        <button class="choice-btn" onclick="pick(this,'followup','no');showAl('al-followup','warn')" data-t="opt_fu_no"></button>
+        <button class="choice-btn" onclick="pick(this,'followup','other');showAl('al-followup','info');toggleFollowupOther()" data-t="opt_other"></button>
+      </div>
+      <div id="followup-other-wrap" style="display:none;margin-top:12px;">
+        <label class="field-label" data-t="lbl_describe_method"></label>
+        <input type="text" class="text-field" id="followup-other-input" oninput="state.followup_other=this.value">
+      </div>
+      <div class="alert-box" id="al-followup"><span data-t="al_followup_warn"></span></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx18" onclick="goNext()" disabled data-t="btn_continue"></button>
+      </div>
+    </div>
+
+    <!-- F19: Pipeline tracker (editable after final) -->
+    <div class="frame" id="f19" data-sec="s_pipeline">
+      <div class="q-label" data-t="q_pipeline"></div>
+      <div class="q-sub" data-t="q_pipeline_sub"></div>
+      <div id="pipe-entries">
+        <div class="pipe-entry">
+          <div class="pipe-title" data-t="investor_label"></div>
+          <div class="field-row">
+            <div class="field-col"><label data-t="th_name"></label><input type="text" data-ph="ph_fund"></div>
+            <div class="field-col"><label data-t="lbl_status"></label><select id="pipe-status-select-0"></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field-col"><label data-t="lbl_how_intro"></label><select id="pipe-intro-select-0"></select></div>
+            <div class="field-col"><label data-t="lbl_followup_by"></label><input type="date"></div>
+          </div>
+          <div class="field-row">
+            <div class="field-col"><label data-t="lbl_next_action"></label><input type="text" data-ph="ph_next_action"></div>
+          </div>
+        </div>
+      </div>
+      <button class="add-row" id="add-pipe-row" onclick="addPipeEntry()">+</button>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx19" onclick="goToFinal()" data-t="btn_view_insights"></button>
+      </div>
+    </div>
+
+    <!-- F20: FINAL PAGE -->
+    <div class="frame" id="f20" data-sec="s_insights">
+
+      <!-- Network map -->
+      <div class="final-section">
+        <div class="final-section-title" data-t="lbl_network_map"></div>
+        <div class="map-wrap">
+          <svg id="final-svg" width="280" height="280" viewBox="0 0 280 280"></svg>
+          <div style="font-size:11px;color:var(--ink-light);text-align:center;margin-top:6px;" data-t="lbl_map_hint"></div>
+        </div>
+      </div>
+
+      <!-- Readiness -->
+      <div class="final-section">
+        <div class="final-section-title" data-t="lbl_readiness"></div>
+        <div class="readiness-ring-wrap">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--sand-dark)" stroke-width="8"/>
+            <circle id="ready-ring" cx="60" cy="60" r="52" fill="none" stroke="var(--clay-dark)" stroke-width="8"
+              stroke-dasharray="327" stroke-dashoffset="327" stroke-linecap="round"
+              transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s ease;"/>
+          </svg>
+          <div class="readiness-num" id="ready-num">0%</div>
+          <div class="readiness-lbl" data-t="lbl_readiness_score"></div>
+        </div>
+        <div id="tips-list"></div>
+      </div>
+
+      <!-- Bridge contacts -->
+      <div class="final-section">
+        <div class="final-section-title">
+          <span data-t="lbl_bridges"></span>
+          <span class="edit-link" onclick="editBridges()" data-t="btn_edit"></span>
+        </div>
+        <div id="bridges-summary"></div>
+      </div>
+
+      <!-- Pipeline -->
+      <div class="final-section">
+        <div class="final-section-title">
+          <span data-t="lbl_pipeline"></span>
+          <span class="edit-link" onclick="editPipeline()" data-t="btn_edit"></span>
+        </div>
+        <div id="pipeline-summary"></div>
+      </div>
+
+      <!-- To-do list -->
+      <div class="final-section">
+        <div class="final-section-title" data-t="lbl_todo"></div>
+        <div id="todo-list"></div>
+      </div>
+
+      <!-- Export -->
+      <div class="final-section">
+        <div class="final-section-title" data-t="lbl_export"></div>
+        <div class="export-row">
+          <button class="exp-btn" onclick="exportPDF()" data-t="btn_pdf"></button>
+          <button class="exp-btn" onclick="exportCSV()" data-t="btn_csv"></button>
+          <button class="exp-btn" onclick="exportClip()" data-t="btn_copy"></button>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:var(--ink-light);text-align:center;margin-top:16px;line-height:1.6;">Brandenburg University of Technology Cottbus–Senftenberg<br>Gendered Entrepreneurial Networking Project</div>
+    </div>
+
+  </div><!-- frame-wrap -->
+</div><!-- app -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// TRANSLATIONS
+// ═══════════════════════════════════════════════
+const T = {
+  en: {
+    h_title:"Fundraising Networking Canvas",
+    s_about:"Let's get to know each other",
+    s_ready:"Fundraising readiness",
+    s_target:"Investor targeting",
+    s_network:"Network mapping",
+    s_pipeline:"Outreach pipeline",
+    s_insights:"Your insights",
+    btn_continue:"Continue",
+    btn_view_insights:"View my insights",
+    btn_edit:"Edit",
+    q_pronouns:"What are your pronouns?",
+    q_pronouns_sub:"This helps us personalise your insights. Nothing is stored outside this session.",
+    opt_she:"She / her", opt_he:"He / him", opt_they:"They / them", opt_prefer_not:"Prefer not to say",
+    q_role:"What brings you to this event?",
+    q_role_sub:"Select the role that best describes you today.",
+    opt_role_founder:"Founder — raising or preparing to raise",
+    opt_role_support:"Support organisation (incubator, accelerator)",
+    opt_role_university:"University programme supporting founders",
+    opt_role_researcher:"Researcher",
+    opt_role_investor:"Angel investor or venture capitalist",
+    opt_other:"Other",
+    lbl_founder_stage:"At what stage is your venture?",
+    lbl_support_focus:"What is your main focus area?",
+    lbl_university_focus:"What does your programme focus on?",
+    lbl_researcher_focus:"What is your research area?",
+    lbl_investor_type:"What type of investor are you?",
+    lbl_other_role:"Please describe your role:",
+    opt_angel:"Angel investor", opt_vc:"Venture capitalist", opt_cv:"Corporate venture",
+    opt_early:"Early-stage (pre-seed / seed)", opt_growth:"Growth (Series A+)", opt_all_stages:"All stages",
+    q_goal:"Have you set a clear fundraising goal?",
+    q_goal_sub:"For example: Raise €300 K seed to hire two engineers and reach €50 K MRR by Q4.",
+    opt_goal_yes:"Yes — specific amount and use of funds",
+    opt_goal_vague:"I have a rough idea but nothing specific yet",
+    opt_goal_no:"Not yet",
+    al_goal_warn:"Based on studies, investors ask 'how much and what for' in the first two minutes. Define a specific amount and milestone before any outreach — vague answers signal unpreparedness.",
+    q_deck:"Do you have a pitch deck ready?",
+    q_deck_sub:"Investors expect a deck before a first call. A six-slide version is better than none.",
+    opt_deck_yes:"Yes, it is ready", opt_deck_draft:"I have a draft in progress", opt_deck_no:"Not yet",
+    al_deck_warn:"Without a deck you cannot convert a warm introduction into a first call. Prioritise this before any outreach at this event.",
+    al_deck_ok:"Good. Make sure it opens with the problem, not the product.",
+    al_deck_info:"Finish the draft before reaching out — even a rough version helps.",
+    q_longlist:"Have you built an investor longlist of at least ten names?",
+    q_longlist_sub:"Use OpenVC, Crunchbase, or NFX Signal to filter by stage, sector, and geography.",
+    opt_longlist_yes:"Yes — a researched list", opt_longlist_partial:"A few names but not systematic", opt_longlist_no:"Not yet",
+    q_pitch:"How confident are you in your two-minute verbal pitch?",
+    q_pitch_sub:"Rate yourself honestly. Knowing your starting point is more useful than an optimistic guess.",
+    lbl_not_confident:"Not confident", lbl_very_confident:"Very confident",
+    tip_pitch:"Suggestion: practise with the mirror, record yourself on your phone, or use tools like Yoodli or Speeko for AI feedback on your delivery.",
+    al_pitch_info:"Investors tend to ask founders prevention-focused questions ('what could go wrong?'). Practise reframing those as growth answers before you pitch.",
+    q_mix:"Are you targeting a mix of investor backgrounds?",
+    q_mix_sub:"Research shows this matters for your long-term fundraising arc — not just for diversity reasons.",
+    opt_mix_yes:"Yes — I am targeting a diverse mix",
+    opt_mix_female:"Mostly or only investors of one background so far",
+    opt_mix_no:"I have not thought about this yet",
+    al_mix_warn:"Investors from a single background may not control sufficient capital for follow-on rounds. A mixed investor base is a strategic consideration for long-term growth. (Snellman & Solal, 2023)",
+    q_stage:"What stage are you raising for?",
+    q_stage_sub:"This determines which investors are relevant to approach.",
+    q_sector:"Which sectors does your venture sit in?",
+    q_sector_sub:"Select all that apply. Investors often have hard sector mandates.",
+    sec_deeptech:"Deep Tech", sec_saas:"SaaS / B2B", sec_consumer:"Consumer",
+    sec_health:"Health / MedTech", sec_climate:"Climate / Green", sec_social:"Social impact", sec_fintech:"Fintech",
+    lbl_describe_sector:"Describe your sector:",
+    q_geo:"Where are your target investors based?",
+    q_geo_sub:"Select all that apply.",
+    geo_global:"Global / remote-first",
+    lbl_specific_investors:"Any specific investors or funds you are targeting? (optional)",
+    ph_geo_notes:"e.g. Point Nine Capital, HV Capital, b2venture...",
+    q_netsize:"How large is your network?",
+    q_netsize_sub:"Drag the slider to set the approximate size of your professional network. You are the dot at the centre.",
+    net_small:"Very small", net_large:"Very large",
+    lbl_people_in_network:"approximate contacts in your network",
+    q_warmth:"How warm is your current network to investors?",
+    q_warmth_sub:"Be honest. A cold network means your first step is building bridges, not emailing investors directly.",
+    lbl_cold:"Cold", lbl_hot:"Direct access",
+    al_warmth_cold:"A cold network means focus on connectors first — advisors, alumni, professors who know you. Do not cold-email investors from a standing start. (Scheidgen & Brattström, 2023)",
+    q_voucher:"Do you have someone who would proactively vouch for you?",
+    q_voucher_sub:"Vouching means they message an investor unprompted saying 'you should meet this founder' — not just agreeing when you ask.",
+    opt_voucher_yes:"Yes — someone does this for me already",
+    opt_voucher_ask:"I have to ask — it does not happen spontaneously",
+    opt_voucher_no:"No — I do not have anyone like this",
+    al_voucher_tip:"This gap is closeable. Ask one trusted advisor directly today: 'Would you be willing to make a warm introduction for me?' Most people say yes when asked clearly. (Howell & Nanda, 2024)",
+    q_signals:"What credible signals do you have?",
+    q_signals_sub:"Select all that apply.",
+    tip_signals_def:"A credible signal is evidence that others can use to vouch for you with confidence — it lowers the social risk of referring you.",
+    sig_revenue:"Revenue / MRR", sig_customers:"Named customers", sig_awards:"Awards or press",
+    sig_exit:"Prior exit", sig_accelerator:"Accelerator or programme", sig_advisor:"Notable advisor",
+    sig_none:"None yet",
+    lbl_describe_signal:"Describe your signal:",
+    q_bridges:"Map your bridge contacts",
+    q_bridges_sub:"List people who could introduce you to investors. Be realistic about connection strength.",
+    th_name:"Name", th_relation:"Relation", th_can_intro:"Can bridge to", th_strength:"Strength",
+    ph_name:"e.g. Prof. Müller", ph_fund:"Investor / fund",
+    rel_options:["Advisor","Investor","Accelerator alumni","Mentor","Professor","Colleague","Other"],
+    str_options:["Strong","Medium","Weak"],
+    add_contact:"Add contact",
+    q_narrative:"Have you adapted your pitch for different investor types?",
+    q_narrative_sub:"Different investors respond to different framings — impact investors, sector specialists, and generalist VCs all need a different emphasis.",
+    opt_narrative_yes:"Yes — I have different versions ready",
+    opt_narrative_one:"I have one version for everyone",
+    opt_narrative_no:"Not yet",
+    tip_narrative:"Suggestion: prepare three short versions — one problem-first, one traction-first, one impact-first. Switch based on who you are speaking with.",
+    q_contacted:"How many investors have you already contacted?",
+    q_contacted_sub:"An honest count helps you see where you are in the process.",
+    lbl_investors:" investors",
+    q_method:"What has been your main outreach method so far?",
+    q_method_sub:"Select all that apply.",
+    meth_cold:"Cold email", meth_warm:"Warm introduction", meth_linkedin:"LinkedIn",
+    meth_events:"Events and pitches", meth_platform:"Platform (OpenVC etc.)", meth_none:"Not started yet",
+    lbl_describe_method:"Describe your approach:",
+    al_method_cold:"Cold outreach has very low conversion at early stage. One warm introduction is worth around twenty cold emails. Activate your bridge contacts first.",
+    q_followup:"Do you have a follow-up system in place?",
+    q_followup_sub:"Most investor relationships take five to seven touches to close. Without tracking you will lose warm leads from today.",
+    opt_fu_crm:"Yes — a CRM (HubSpot, Affinity)",
+    opt_fu_sheet:"Yes — a spreadsheet with next-action dates",
+    opt_fu_memory:"Informally — in my head or notes",
+    opt_fu_no:"No system yet",
+    al_followup_warn:"Before you leave today, set three follow-up reminders — one per investor you spoke with. A date and a specific action is the minimum.",
+    q_pipeline:"Track the investors you are pursuing",
+    q_pipeline_sub:"Add anyone you met at this event or plan to approach.",
+    investor_label:"Investor",
+    lbl_status:"Status", lbl_how_intro:"How introduced", lbl_followup_by:"Follow-up by", lbl_next_action:"Next action",
+    pipe_status:["Not contacted","Reached out","Replied","Meeting booked","Passed"],
+    pipe_intro:["Warm intro","Cold email","Met at this event","LinkedIn","Platform"],
+    add_investor:"Add investor",
+    lbl_network_map:"Your network map",
+    lbl_map_hint:"Colour shows warmth — blue is warm, red is cold.",
+    lbl_readiness:"Readiness score",
+    lbl_readiness_score:"out of 100",
+    lbl_bridges:"Bridge contacts mapped",
+    lbl_pipeline:"Investor pipeline",
+    lbl_todo:"Your to-do list",
+    lbl_export:"Save your canvas",
+    btn_pdf:"Save as PDF", btn_csv:"Export CSV", btn_copy:"Copy summary",
+    stage_labels:["Pre-seed","Seed","Series A","Series B","Series C+"],
+    net_labels:["~10","~50","~150","~500","1000+"],
+    warmth_labels:["Cold","Mostly cold","Mixed","Fairly warm","Very warm"],
+  }
+};
+
+// German translation
+T.de = {
+  ...T.en,
+  h_title:"Netzwerk-Canvas für Fundraising",
+  s_about:"Lass uns uns kennenlernen",
+  s_ready:"Fundraising-Bereitschaft",
+  s_target:"Investoren-Targeting",
+  s_network:"Netzwerk-Mapping",
+  s_pipeline:"Kontaktpipeline",
+  s_insights:"Deine Ergebnisse",
+  btn_continue:"Weiter",
+  btn_view_insights:"Ergebnisse anzeigen",
+  btn_edit:"Bearbeiten",
+  q_pronouns:"Welche Pronomen verwendest du?",
+  q_pronouns_sub:"Das hilft uns, deine Einblicke zu personalisieren. Nichts wird außerhalb dieser Sitzung gespeichert.",
+  opt_she:"Sie / ihr", opt_he:"Er / ihn", opt_they:"Sie / ihnen", opt_prefer_not:"Keine Angabe",
+  q_role:"Was bringt dich zu dieser Veranstaltung?",
+  q_role_sub:"Wähle die Rolle, die dich heute am besten beschreibt.",
+  opt_role_founder:"Gründer / Gründerin — Fundraising aktiv oder in Vorbereitung",
+  opt_role_support:"Förderorganisation (Inkubator, Accelerator)",
+  opt_role_university:"Universitätsprogramm zur Gründerunterstützung",
+  opt_role_researcher:"Forscher / Forscherin",
+  opt_role_investor:"Business Angel oder Venture Capitalist",
+  q_goal:"Hast du ein klares Fundraising-Ziel definiert?",
+  q_goal_sub:"Zum Beispiel: 300.000 € Seed-Runde, um zwei Ingenieure einzustellen und bis Q4 50.000 € MRR zu erreichen.",
+  opt_goal_yes:"Ja — konkreter Betrag und Verwendungszweck",
+  opt_goal_vague:"Ungefähre Vorstellung, aber nichts Konkretes",
+  opt_goal_no:"Noch nicht",
+  al_goal_warn:"Laut Studien fragen Investoren in den ersten zwei Minuten: 'Wie viel und wofür?' Definiere einen konkreten Betrag und Meilenstein vor jeder Kontaktaufnahme.",
+  lbl_readiness:"Bereitschaftswert",
+  lbl_readiness_score:"von 100",
+  lbl_bridges:"Brückenkontakte kartiert",
+  lbl_pipeline:"Investoren-Pipeline",
+  lbl_todo:"Deine To-do-Liste",
+  lbl_export:"Canvas speichern",
+  btn_pdf:"Als PDF speichern", btn_csv:"Als CSV exportieren", btn_copy:"Zusammenfassung kopieren",
+};
+
+// Spanish translation
+T.es = {
+  ...T.en,
+  h_title:"Canvas de Networking para Fundraising",
+  s_about:"Vamos a conocernos",
+  s_ready:"Preparación para el fundraising",
+  s_target:"Selección de inversores",
+  s_network:"Mapeo de red",
+  s_pipeline:"Pipeline de contactos",
+  s_insights:"Tus resultados",
+  btn_continue:"Continuar",
+  btn_view_insights:"Ver mis resultados",
+  btn_edit:"Editar",
+  q_pronouns:"¿Cuáles son tus pronombres?",
+  q_pronouns_sub:"Esto nos ayuda a personalizar tus resultados. Nada se almacena fuera de esta sesión.",
+  opt_she:"Ella", opt_he:"Él", opt_they:"Elle", opt_prefer_not:"Prefiero no decir",
+  q_role:"¿Qué te trae a este evento?",
+  q_role_sub:"Selecciona el rol que mejor te describe hoy.",
+  opt_role_founder:"Fundador/a — captando o preparando una ronda",
+  opt_role_support:"Organización de apoyo (incubadora, aceleradora)",
+  opt_role_university:"Programa universitario de apoyo a emprendedores",
+  opt_role_researcher:"Investigador/a",
+  opt_role_investor:"Business angel o capital riesgo",
+  q_goal:"¿Has definido un objetivo claro de fundraising?",
+  q_goal_sub:"Por ejemplo: Captar 300.000 € en ronda seed para contratar dos ingenieros y alcanzar 50.000 € MRR en Q4.",
+  opt_goal_yes:"Sí — importe específico y uso de fondos",
+  opt_goal_vague:"Tengo una idea aproximada pero nada concreto",
+  opt_goal_no:"Todavía no",
+  al_goal_warn:"Según estudios, los inversores preguntan 'cuánto y para qué' en los primeros dos minutos. Define un importe y un hito concretos antes de contactar — las respuestas vagas transmiten falta de preparación.",
+  lbl_readiness:"Puntuación de preparación",
+  lbl_readiness_score:"sobre 100",
+  lbl_bridges:"Contactos puente mapeados",
+  lbl_pipeline:"Pipeline de inversores",
+  lbl_todo:"Tu lista de tareas",
+  lbl_export:"Guardar canvas",
+  btn_pdf:"Guardar como PDF", btn_csv:"Exportar CSV", btn_copy:"Copiar resumen",
+};
+
+// ═══════════════════════════════════════════════
+// STATE & LANG
+// ═══════════════════════════════════════════════
+let lang = 'en';
+let L = T.en;
+let state = {};
+let currentFrame = 0;
+let fromFinal = false;
+const TOTAL_FRAMES = 21;
+
+const FRAME_SECTIONS = {
+  0:'s_about',1:'s_about',2:'s_about',
+  3:'s_ready',4:'s_ready',5:'s_ready',
+  6:'s_target',7:'s_target',8:'s_target',9:'s_target',
+  10:'s_network',11:'s_network',12:'s_network',13:'s_network',14:'s_network',15:'s_network',
+  16:'s_pipeline',17:'s_pipeline',18:'s_pipeline',19:'s_pipeline',
+  20:'s_insights'
+};
+
+function setLang(l) {
+  lang = l;
+  L = T[l];
+  document.getElementById('lang-screen').style.display = 'none';
+  const app = document.getElementById('app');
+  app.style.display = 'flex';
+  applyTranslations();
+  populateDynamicElements();
+  showFrame(0);
+}
+
+function applyTranslations() {
+  document.getElementById('h-title').textContent = L.h_title;
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const k = el.getAttribute('data-t');
+    if (L[k] !== undefined && typeof L[k] === 'string') {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = L[k];
+      else el.textContent = L[k];
+    }
+  });
+  document.querySelectorAll('[data-ph]').forEach(el => {
+    const k = el.getAttribute('data-ph');
+    if (L[k]) el.placeholder = L[k];
+  });
+}
+
+function populateDynamicElements() {
+  // Bridge table selects
+  document.querySelectorAll('#bridges-body select').forEach((sel, i) => {
+    const opts = i % 2 === 1 ? L.rel_options : L.str_options;
+    if (i % 2 === 1) populateSelect(sel, L.rel_options);
+    else populateSelect(sel, L.str_options);
+  });
+  populateAllBridgeRows();
+  // Pipeline selects
+  populatePipeSelects(document.getElementById('pipe-entries').querySelector('.pipe-entry'));
+  // Add-row labels
+  document.getElementById('add-bridge-row').textContent = '+ ' + L.add_contact;
+  document.getElementById('add-pipe-row').textContent = '+ ' + L.add_investor;
+  // Warmth alert
+  const wa = document.getElementById('al-warmth');
+  if (wa) wa.textContent = L.al_warmth_cold;
+}
+
+function populateSelect(sel, opts) {
+  sel.innerHTML = opts.map(o => `<option>${o}</option>`).join('');
+}
+
+function populateAllBridgeRows() {
+  document.querySelectorAll('#bridges-body tr').forEach(tr => {
+    const sels = tr.querySelectorAll('select');
+    if (sels.length >= 2) {
+      populateSelect(sels[0], L.rel_options);
+      populateSelect(sels[1], L.str_options);
+    }
+  });
+}
+
+function populatePipeSelects(entry) {
+  if (!entry) return;
+  const sels = entry.querySelectorAll('select');
+  if (sels[0]) populateSelect(sels[0], L.pipe_status);
+  if (sels[1]) populateSelect(sels[1], L.pipe_intro);
+}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function showFrame(n) {
+  document.querySelectorAll('.frame').forEach(f => f.classList.remove('active'));
+  const el = document.getElementById('f' + n);
+  if (!el) return;
+  el.classList.add('active');
+  currentFrame = n;
+  document.getElementById('stepPill').textContent = (n + 1) + ' / ' + TOTAL_FRAMES;
+  document.getElementById('progFill').style.width = Math.round((n / (TOTAL_FRAMES - 1)) * 100) + '%';
+  const sec = FRAME_SECTIONS[n];
+  document.getElementById('sectionStrip').textContent = L[sec] || '';
+  if (n === 20) buildFinalPage();
+  window.scrollTo(0, 0);
+}
+
+function goNext() {
+  let next = currentFrame + 1;
+  // Skip F7 if not founder
+  if (next === 7 && !isFounder()) next = 8;
+  showFrame(next);
+}
+
+function goBack() {
+  if (currentFrame === 0) return;
+  let prev = currentFrame - 1;
+  if (prev === 7 && !isFounder()) prev = 6;
+  showFrame(prev);
+}
+
+function nextFromBridges() {
+  if (fromFinal) { fromFinal = false; showFrame(20); }
+  else goNext();
+}
+
+function goToFinal() {
+  fromFinal = false;
+  showFrame(20);
+}
+
+function editBridges() { fromFinal = true; showFrame(14); }
+function editPipeline() { fromFinal = true; showFrame(19); }
+
+function isFounder() { return state.role === 'founder'; }
+
+// ═══════════════════════════════════════════════
+// CONTROLS
+// ═══════════════════════════════════════════════
+function pick(btn, key, val) {
+  state[key] = val;
+  btn.closest('.choices').querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  enableNext(currentFrame);
+}
+
+function pickRole(btn, role) {
+  pick(btn, 'role', role);
+  const sub = document.getElementById('role-sub');
+  const content = document.getElementById('role-sub-content');
+  sub.style.display = 'block';
+  let html = '';
+  if (role === 'founder') {
+    html = `<div class="sub-q-label">${L.lbl_founder_stage}</div><div class="choices">
+      ${['opt_early','opt_growth','opt_all_stages'].map(k=>`<button class="choice-btn" onclick="pick(this,'founder_stage','${k}')">${L[k]||k}</button>`).join('')}
+    </div>`;
+  } else if (role === 'support') {
+    html = `<div class="sub-q-label">${L.lbl_support_focus}</div><textarea class="text-field" rows="2" placeholder="${L.ph_geo_notes||''}" oninput="state.role_detail=this.value"></textarea>`;
+  } else if (role === 'university') {
+    html = `<div class="sub-q-label">${L.lbl_university_focus}</div><textarea class="text-field" rows="2" oninput="state.role_detail=this.value"></textarea>`;
+  } else if (role === 'researcher') {
+    html = `<div class="sub-q-label">${L.lbl_researcher_focus}</div><textarea class="text-field" rows="2" oninput="state.role_detail=this.value"></textarea>`;
+  } else if (role === 'investor') {
+    html = `<div class="sub-q-label">${L.lbl_investor_type}</div><div class="choices">
+      <button class="choice-btn" onclick="pick(this,'investor_type','angel')">${L.opt_angel}</button>
+      <button class="choice-btn" onclick="pick(this,'investor_type','vc')">${L.opt_vc}</button>
+      <button class="choice-btn" onclick="pick(this,'investor_type','cv')">${L.opt_cv}</button>
+    </div>`;
+  } else if (role === 'other') {
+    html = `<div class="sub-q-label">${L.lbl_other_role}</div><input type="text" class="text-field" oninput="state.role_detail=this.value">`;
+  }
+  content.innerHTML = html;
+}
+
+function toggleChip(btn, key, val) {
+  if (!state[key]) state[key] = [];
+  btn.classList.toggle('selected');
+  if (btn.classList.contains('selected')) { if (!state[key].includes(val)) state[key].push(val); }
+  else state[key] = state[key].filter(v => v !== val);
+}
+
+function toggleSectorOther(btn) { document.getElementById('sector-other-wrap').style.display = btn.classList.contains('selected') ? 'block' : 'none'; }
+function toggleSignalOther(btn) { document.getElementById('signal-other-wrap').style.display = btn.classList.contains('selected') ? 'block' : 'none'; }
+function toggleMethodOther(btn) { document.getElementById('method-other-wrap').style.display = btn.classList.contains('selected') ? 'block' : 'none'; }
+function toggleFollowupOther() { document.getElementById('followup-other-wrap').style.display = 'block'; }
+
+function showAl(id, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'alert-box show alert-' + type;
+  enableNext(currentFrame);
+}
+
+function enableNext(n) {
+  const btn = document.getElementById('nx' + n);
+  if (btn) btn.disabled = false;
+}
+
+function rangeChange(el, key, valId, labels) {
+  const v = parseInt(el.value);
+  state[key] = v;
+  const d = document.getElementById(valId);
+  if (d) d.innerHTML = v + '<span style="font-size:14px;font-family:DM Sans"> / 5</span>';
+  if (key === 'net_warmth') {
+    const a = document.getElementById('al-warmth');
+    if (a) { a.textContent = L.al_warmth_cold; a.className = v <= 2 ? 'alert-box show alert-info' : 'alert-box'; }
+  }
+}
+
+function countChange(el, key, valId) {
+  const v = parseInt(el.value);
+  state[key] = v;
+  const d = document.getElementById(valId);
+  if (d) d.innerHTML = v + '<span style="font-size:14px;font-family:DM Sans">' + L.lbl_investors + '</span>';
+}
+
+function stageChange(el) {
+  const v = parseInt(el.value);
+  state.stage = v;
+  const labels = L.stage_labels;
+  document.getElementById('stage-lbl').textContent = labels[v - 1] || v;
+  document.querySelectorAll('#stage-steps .slider-bar-step').forEach((s, i) => {
+    s.classList.toggle('active', i < v);
+  });
+}
+
+// Network size circle
+const NET_RADII = [38, 60, 85, 110, 118];
+const NET_LABELS = ['~10','~50','~150','~500','1000+'];
+function netSizeChange(el) {
+  const v = parseInt(el.value);
+  state.net_size = v;
+  const r = NET_RADII[v - 1];
+  const ring = document.getElementById('net-active-ring');
+  const lbl = document.getElementById('net-ring-lbl');
+  if (ring) { ring.setAttribute('r', r); }
+  if (lbl) { lbl.setAttribute('y', 130 - r - 8); lbl.textContent = NET_LABELS[v-1] + ' people'; }
+  document.getElementById('net-size-num').textContent = NET_LABELS[v - 1];
+}
+
+function checkMethodAl() {
+  const m = state.method || [];
+  const a = document.getElementById('al-method');
+  if (!a) return;
+  const cold = m.includes('cold') || m.includes('none');
+  const warm = m.includes('warm');
+  a.className = (cold && !warm) ? 'alert-box show alert-warn' : 'alert-box';
+}
+
+// Bridge rows
+function addBridgeRow() {
+  const tbody = document.getElementById('bridges-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="text" placeholder="${L.ph_name}"></td>
+    <td><select>${L.rel_options.map(o=>`<option>${o}</option>`).join('')}</select></td>
+    <td><input type="text" placeholder="${L.ph_fund}"></td>
+    <td><select>${L.str_options.map(o=>`<option>${o}</option>`).join('')}</select></td>`;
+  tbody.appendChild(tr);
+}
+
+// Pipeline entries
+let pipeCount = 1;
+function addPipeEntry() {
+  pipeCount++;
+  const div = document.createElement('div');
+  div.className = 'pipe-entry';
+  div.innerHTML = `<div class="pipe-title">${L.investor_label} ${pipeCount}</div>
+    <div class="field-row">
+      <div class="field-col"><label>${L.th_name}</label><input type="text" placeholder="${L.ph_fund}"></div>
+      <div class="field-col"><label>${L.lbl_status}</label><select>${L.pipe_status.map(o=>`<option>${o}</option>`).join('')}</select></div>
+    </div>
+    <div class="field-row">
+      <div class="field-col"><label>${L.lbl_how_intro}</label><select>${L.pipe_intro.map(o=>`<option>${o}</option>`).join('')}</select></div>
+      <div class="field-col"><label>${L.lbl_followup_by}</label><input type="date"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-col"><label>${L.lbl_next_action}</label><input type="text" placeholder="..."></div>
+    </div>`;
+  document.getElementById('pipe-entries').appendChild(div);
+}
+
+// ═══════════════════════════════════════════════
+// FINAL PAGE
+// ═══════════════════════════════════════════════
+function buildFinalPage() {
+  buildNetworkMap();
+  buildReadiness();
+  buildBridgesSummary();
+  buildPipelineSummary();
+  buildTodo();
+}
+
+function buildNetworkMap() {
+  const svg = document.getElementById('final-svg');
+  const cx = 140, cy = 140, maxR = 118;
+  const warmth = state.net_warmth || 2;
+  const size = state.net_size || 1;
+  const networkR = NET_RADII[size - 1];
+
+  // Warmth gradient: cold=red, warm=blue
+  const warmColors = ['#C05C3A','#D4885A','#B07D5B','#5A7A6A','#2E6DA4'];
+  const col = warmColors[warmth - 1] || warmColors[1];
+
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="net-grad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${col}" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="${col}" stop-opacity="0.05"/>
+      </radialGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="${networkR}" fill="url(#net-grad)" stroke="${col}" stroke-width="2"/>
+    <circle cx="${cx}" cy="${cy}" r="14" fill="var(--clay-dark)"/>
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans" font-weight="700">You</text>
+    <text x="${cx}" y="${cy - networkR - 10}" text-anchor="middle" font-size="11" fill="${col}" font-family="DM Sans" font-weight="600">${NET_LABELS[size-1]} contacts</text>
+    <text x="${cx}" y="${cy + networkR + 18}" text-anchor="middle" font-size="11" fill="${col}" font-family="DM Sans">${L.warmth_labels[warmth-1]||''} network</text>
+  `;
+
+  // Place bridge contacts as dots
+  const rows = document.querySelectorAll('#bridges-body tr');
+  rows.forEach((row, i) => {
+    const name = row.querySelector('input[type=text]')?.value;
+    if (!name) return;
+    const angle = (i / rows.length) * 2 * Math.PI - Math.PI / 2;
+    const r2 = networkR * 0.65;
+    const x = cx + r2 * Math.cos(angle);
+    const y2 = cy + r2 * Math.sin(angle);
+    svg.innerHTML += `<circle cx="${x}" cy="${y2}" r="6" fill="${col}" opacity="0.7"/>
+      <text x="${x}" y="${y2 - 10}" text-anchor="middle" font-size="9" fill="var(--ink)" font-family="DM Sans">${name.split(' ')[0]}</text>`;
+  });
+}
+
+function buildReadiness() {
+  const deck = state.deck, goal = state.goal, pitch = state.pitch_conf || 3, longlist = state.longlist;
+  let r = 0;
+  if (deck === 'yes') r += 25; else if (deck === 'draft') r += 12;
+  if (goal === 'yes') r += 25; else if (goal === 'vague') r += 10;
+  if (pitch >= 4) r += 25; else if (pitch === 3) r += 12;
+  if (longlist === 'yes') r += 25; else if (longlist === 'partial') r += 12;
+
+  document.getElementById('ready-num').textContent = r + '%';
+  const circ = 2 * Math.PI * 52;
+  const offset = circ - (circ * r / 100);
+  setTimeout(() => { document.getElementById('ready-ring').style.strokeDashoffset = offset; }, 100);
+
+  const tips = [];
+  if (deck !== 'yes') tips.push({ t:'Finish your pitch deck.', ref:'Hor et al., 2021' });
+  if (goal !== 'yes') tips.push({ t:'Set a specific raise amount and use of funds.', ref:'Hor et al., 2021' });
+  if (pitch < 4) tips.push({ t:'Practise reframing prevention questions as growth answers.', ref:'Kanze et al., 2018' });
+  if (longlist !== 'yes') tips.push({ t:'Build a researched investor longlist (10+ names).', ref:'Hor et al., 2021' });
+  if (state.voucher !== 'yes') tips.push({ t:'Ask one trusted contact to vouch for you today.', ref:'Howell & Nanda, 2024' });
+  if (state.inv_mix === 'female') tips.push({ t:'Diversify your investor targets beyond one demographic.', ref:'Snellman & Solal, 2023' });
+
+  document.getElementById('tips-list').innerHTML = tips.length
+    ? tips.map((tip, i) => `<div class="tip-item"><div class="tip-num">${i+1}</div><div class="tip-text">${tip.t} <span class="tip-ref">(${tip.ref})</span></div></div>`).join('')
+    : `<div class="tip-item"><div class="tip-num">✓</div><div class="tip-text">Strong readiness. Focus on executing your outreach plan.</div></div>`;
+}
+
+function buildBridgesSummary() {
+  const rows = document.querySelectorAll('#bridges-body tr');
+  let html = '';
+  let count = 0;
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const sels = row.querySelectorAll('select');
+    const name = inputs[0]?.value;
+    if (!name) return;
+    count++;
+    const rel = sels[0]?.value || '';
+    const fund = inputs[1]?.value || '';
+    const str = sels[1]?.value || '';
+    html += `<div class="todo-item"><div class="todo-lbl"><strong>${name}</strong> (${rel}) — ${fund} <span style="color:var(--clay);font-size:11px;">${str}</span></div></div>`;
+  });
+  document.getElementById('bridges-summary').innerHTML = count ? html : `<div style="font-size:13px;color:var(--ink-light);">No contacts added yet.</div>`;
+}
+
+function buildPipelineSummary() {
+  const entries = document.querySelectorAll('#pipe-entries .pipe-entry');
+  let html = '';
+  let count = 0;
+  entries.forEach(entry => {
+    const inputs = entry.querySelectorAll('input');
+    const sels = entry.querySelectorAll('select');
+    const name = inputs[0]?.value;
+    if (!name) return;
+    count++;
+    const status = sels[0]?.value || '';
+    const intro = sels[1]?.value || '';
+    const date = inputs[1]?.value || '';
+    const action = inputs[2]?.value || '';
+    html += `<div class="todo-item"><div class="todo-lbl"><strong>${name}</strong> — ${status} — ${intro}<br><span style="color:var(--clay);font-size:11px;">${action}${date?' · '+date:''}</span></div></div>`;
+  });
+  document.getElementById('pipeline-summary').innerHTML = count ? html : `<div style="font-size:13px;color:var(--ink-light);">No investors tracked yet.</div>`;
+}
+
+function buildTodo() {
+  const todos = [];
+  if (state.deck !== 'yes') todos.push('Finish or complete your pitch deck');
+  if (state.goal !== 'yes') todos.push('Define a specific fundraising amount and milestone');
+  if (state.longlist !== 'yes') todos.push('Build an investor longlist of 10+ names');
+  if (state.voucher !== 'yes') todos.push('Ask one trusted advisor to vouch for you');
+  if (!state.followup || state.followup === 'no' || state.followup === 'memory') todos.push('Set up a follow-up tracking system');
+  const rows = document.querySelectorAll('#bridges-body tr');
+  rows.forEach(row => {
+    const name = row.querySelector('input')?.value;
+    if (name) todos.push(`Follow up with ${name}`);
+  });
+  const entries = document.querySelectorAll('#pipe-entries .pipe-entry');
+  entries.forEach(entry => {
+    const name = entry.querySelector('input')?.value;
+    const action = entry.querySelectorAll('input')[2]?.value;
+    if (name && action) todos.push(`${name}: ${action}`);
+  });
+  if (todos.length === 0) todos.push('Keep going — your canvas looks solid. Execute your outreach plan.');
+  document.getElementById('todo-list').innerHTML = todos.map(t =>
+    `<div class="todo-item"><input type="checkbox" class="todo-cb"><div class="todo-lbl">${t}</div></div>`
+  ).join('');
+}
+
+// ═══════════════════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════════════════
+function exportPDF() { window.print(); }
+
+function exportCSV() {
+  const rows = [['Field','Value'],
+    ['Pronouns', state.pronouns||''],
+    ['Role', state.role||''],
+    ['Goal', state.goal||''],
+    ['Deck', state.deck||''],
+    ['Longlist', state.longlist||''],
+    ['Pitch confidence', (state.pitch_conf||'')+'/5'],
+    ['Stage', state.stage ? L.stage_labels[state.stage-1] : ''],
+    ['Network size', state.net_size ? NET_LABELS[state.net_size-1] : ''],
+    ['Network warmth', (state.net_warmth||'')+'/5'],
+    ['Voucher', state.voucher||''],
+    ['Investor mix', state.inv_mix||''],
+    ['Outreach method', (state.method||[]).join('; ')],
+    ['Follow-up system', state.followup||''],
+  ];
+  const csv = rows.map(r => r.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'networking_canvas.csv'; a.click();
+}
+
+function exportClip() {
+  const lines = [
+    'NETWORKING CANVAS SUMMARY', '='.repeat(30),
+    'Pronouns: ' + (state.pronouns||''), 'Role: ' + (state.role||''),
+    'Goal: ' + (state.goal||''), 'Pitch deck: ' + (state.deck||''),
+    'Longlist: ' + (state.longlist||''), 'Network warmth: ' + (state.net_warmth||'')+'/5',
+    'Voucher: ' + (state.voucher||''), 'Follow-up: ' + (state.followup||''),
+    '='.repeat(30), 'Brandenburg University of Technology Cottbus–Senftenberg'
+  ];
+  navigator.clipboard.writeText(lines.join('\n'))
+    .then(() => toast('Summary copied'))
+    .catch(() => toast('Use print to save'));
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// init bridge selects after load
+window.addEventListener('load', () => {
+  // pre-populate selects that exist in DOM on load — will be re-populated on setLang
+  populateAllBridgeRows();
+});
+</script>
+</body>
+</html>
