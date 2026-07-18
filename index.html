@@ -802,15 +802,41 @@ const T = {
     stage_labels:["Pre-seed","Seed","Series A","Series B","Series C+"],
     net_labels:["~10","~50","~150","~500","1000+"],
     warmth_labels:["No access","Weak access","Mixed access","Fairly warm","Direct access"],
+    tip_finish_deck:"Finish your pitch deck.",
+    tip_set_goal:"Set a specific raise amount and use of funds.",
+    tip_practice_pitch:"Practise reframing prevention questions as growth answers.",
+    tip_build_longlist:"Build a researched investor longlist (10+ names).",
+    tip_ask_voucher:"Ask one trusted contact to vouch for you today.",
+    tip_diversify_mix:"Diversify your investor targets beyond one profile.",
+    tip_strong_readiness:"Strong readiness. Focus on executing your outreach plan.",
+    lbl_no_contacts:"No contacts added yet.",
+    lbl_no_investors:"No investors tracked yet.",
+    todo_finish_deck:"Finish or complete your pitch deck — this adds up to +25% to your readiness score!",
+    todo_set_goal:"Define a specific fundraising amount and milestone — this adds up to +25% to your readiness score!",
+    todo_build_longlist:"Build an investor longlist of 10+ names — this adds up to +25% to your readiness score!",
+    todo_practice_pitch:"Practise your two-minute pitch until it feels natural — this adds up to +25% to your readiness score!",
+    todo_ask_voucher:"Ask one trusted advisor to vouch for you — a single warm word can open doors that outreach alone can't.",
+    todo_setup_followup:"Set up a follow-up tracking system — this is what turns one good meeting into a closed round.",
+    todo_follow_up_with:"Follow up with {name} — every warm contact you activate moves you closer to a yes.",
+    todo_keep_going:"Keep going — your canvas looks solid. Execute your outreach plan.",
+    csv_field:"Field", csv_value:"Value", csv_pronouns:"Pronouns", csv_role:"Role", csv_goal:"Goal", csv_deck:"Deck",
+    csv_longlist:"Longlist", csv_pitch_confidence:"Pitch confidence", csv_stage:"Stage", csv_network_size:"Network size",
+    csv_network_warmth:"Network warmth", csv_voucher:"Voucher", csv_investor_mix:"Investor mix",
+    csv_outreach_method:"Outreach method", csv_followup_system:"Follow-up system",
+    clip_title:"NETWORKING CANVAS SUMMARY",
+    clip_pronouns:"Pronouns: ", clip_role:"Role: ", clip_goal:"Goal: ", clip_deck:"Pitch deck: ", clip_longlist:"Longlist: ",
+    clip_warmth:"Network warmth: ", clip_voucher:"Voucher: ", clip_followup:"Follow-up: ",
+    toast_summary_copied:"Summary copied", toast_use_print:"Use print to save",
+    lbl_you:"You", tpl_people_count:"{n} people", tpl_contacts_count:"{n} contacts", tpl_network_label:"{warmth} network",
   }
 };
 // German translation
 T.de = {
   ...T.en,
   h_title:"Netzwerk-Canvas für Fundraising",
-  s_about:"Lass uns uns kennenlernen",
+  s_about:"Lernen wir uns kennen",
   s_ready:"Fundraising-Bereitschaft",
-  s_target:"Investoren-Targeting",
+  s_target:"Investorenansprache",
   s_network:"Netzwerk-Mapping",
   s_pipeline:"Kontaktpipeline",
   s_insights:"Deine Ergebnisse",
@@ -818,21 +844,132 @@ T.de = {
   btn_view_insights:"Ergebnisse anzeigen",
   btn_edit:"Bearbeiten",
   q_pronouns:"Welche Pronomen verwendest du?",
-  q_pronouns_sub:"Das hilft uns, deine Einblicke zu personalisieren. Nichts wird außerhalb dieser Sitzung gespeichert.",
-  opt_she:"Sie / ihr", opt_he:"Er / ihn", opt_they:"Sie / ihnen", opt_prefer_not:"Keine Angabe",
-  q_role:"Was bringt dich zu dieser Veranstaltung?",
+  q_pronouns_sub:"Das hilft uns, deine Ergebnisse zu personalisieren. Es wird nichts außerhalb dieser Sitzung gespeichert.",
+  opt_she:"Sie / ihr", opt_he:"Er / ihm", opt_they:"Sie / ihnen (they/them)", opt_prefer_not:"Keine Angabe",
+  q_role:"Was führt dich zu dieser Veranstaltung?",
   q_role_sub:"Wähle die Rolle, die dich heute am besten beschreibt.",
-  opt_role_founder:"Gründer / Gründerin — Fundraising aktiv oder in Vorbereitung",
+  opt_role_founder:"Gründer/in — sammelt oder bereitet Kapital ein",
   opt_role_support:"Förderorganisation (Inkubator, Accelerator)",
-  opt_role_university:"Universitätsprogramm zur Gründerunterstützung",
-  opt_role_researcher:"Forscher / Forscherin",
-  opt_role_investor:"Business Angel oder Venture Capitalist",
+  opt_role_university:"Universitätsprogramm zur Gründerförderung",
+  opt_role_researcher:"Forscher/in",
+  opt_role_investor:"Business Angel oder Venture-Capital-Investor/in",
+  opt_other:"Sonstiges",
+  lbl_founder_stage:"In welcher Phase befindet sich dein Unternehmen?",
+  lbl_support_focus:"Was ist dein Hauptschwerpunkt?",
+  lbl_university_focus:"Worauf konzentriert sich euer Programm?",
+  lbl_researcher_focus:"Was ist dein Forschungsgebiet?",
+  lbl_investor_type:"Welche Art von Investor/in bist du?",
+  lbl_other_role:"Bitte beschreibe deine Rolle:",
+  opt_angel:"Business Angel", opt_vc:"Venture-Capital-Investor/in", opt_cv:"Corporate Venture Capital",
+  opt_early:"Frühphase (Pre-Seed / Seed)", opt_growth:"Wachstumsphase (Series A+)", opt_all_stages:"Alle Phasen",
   q_goal:"Hast du ein klares Fundraising-Ziel definiert?",
-  q_goal_sub:"Zum Beispiel: 300.000 € Seed-Runde, um zwei Ingenieure einzustellen und bis Q4 50.000 € MRR zu erreichen.",
-  opt_goal_yes:"Ja — konkreter Betrag und Verwendungszweck",
-  opt_goal_vague:"Ungefähre Vorstellung, aber nichts Konkretes",
+  q_goal_sub:"Zum Beispiel: 300.000 € Seed-Runde einsammeln, um zwei Ingenieur/innen einzustellen und bis Q4 50.000 € MRR zu erreichen.",
+  opt_goal_yes:"Ja — konkreter Betrag und Mittelverwendung",
+  opt_goal_vague:"Ich habe eine ungefähre Vorstellung, aber noch nichts Konkretes",
   opt_goal_no:"Noch nicht",
-  al_goal_warn:"Laut Studien fragen Investoren in den ersten zwei Minuten: 'Wie viel und wofür?' Definiere einen konkreten Betrag und Meilenstein vor jeder Kontaktaufnahme.",
+  al_goal_warn:"Studien zeigen: Investor/innen fragen in den ersten zwei Minuten „Wie viel und wofür?\". Definiere einen konkreten Betrag und Meilenstein, bevor du Kontakt aufnimmst — vage Antworten signalisieren mangelnde Vorbereitung.",
+  q_deck:"Hast du ein Pitch Deck fertig?",
+  q_deck_sub:"Investor/innen erwarten vor einem ersten Gespräch ein Deck. Eine Version mit sechs Folien ist besser als gar keine.",
+  opt_deck_yes:"Ja, es ist fertig", opt_deck_draft:"Ich habe einen Entwurf in Arbeit", opt_deck_no:"Noch nicht",
+  al_deck_warn:"Ein Deck macht aus einer warmen Vorstellung ein erstes Gespräch. Selbst eine grobe Sechs-Folien-Version bringt dich in eine stärkere Position, als ganz ohne Deck aufzutauchen.",
+  al_deck_ok:"Gut so. Stelle sicher, dass es mit dem Problem beginnt, nicht mit dem Produkt.",
+  al_deck_info:"Stelle den Entwurf fertig, bevor du Kontakt aufnimmst — selbst eine grobe Version hilft.",
+  q_longlist:"Hast du eine Investoren-Longlist mit mindestens zehn Namen erstellt?",
+  q_longlist_sub:"Nutze OpenVC, Crunchbase oder NFX Signal, um nach Phase, Branche und Region zu filtern.",
+  opt_longlist_yes:"Ja — eine recherchierte Liste", opt_longlist_partial:"Ein paar Namen, aber nicht systematisch", opt_longlist_no:"Noch nicht",
+  quote_longlist:"Jeder Name auf deiner Liste ist eine Tür, an der du schon weißt, wie man klopft. Recherche heute erspart dir zehn Absagen morgen.",
+  q_pitch:"Wie sicher fühlst du dich bei deinem zweiminütigen mündlichen Pitch?",
+  q_pitch_sub:"Schätze dich ehrlich ein. Deinen Ausgangspunkt zu kennen ist nützlicher als eine optimistische Vermutung.",
+  lbl_not_confident:"Nicht sicher", lbl_very_confident:"Sehr sicher",
+  tip_pitch:"Vorschlag: Übe vor dem Spiegel, nimm dich mit dem Handy auf oder nutze Tools wie Yoodli oder Speeko für KI-Feedback zu deinem Vortrag.",
+  al_pitch_info:"Investor/innen stellen Gründer/innen oft präventionsorientierte Fragen (\"Was könnte schiefgehen?\"). Übe, diese als wachstumsorientierte Antworten umzuformulieren, bevor du pitchst.",
+  q_mix:"Sprichst du eine Mischung verschiedener Investorenprofile an?",
+  q_mix_sub:"Studien zeigen, dass dies für deinen langfristigen Fundraising-Verlauf wichtig ist — nicht nur aus Diversitätsgründen.",
+  opt_mix_yes:"Ja — ich spreche eine vielfältige Mischung an",
+  opt_mix_female:"Bisher überwiegend oder ausschließlich Investor/innen eines Profils",
+  opt_mix_no:"Darüber habe ich noch nicht nachgedacht",
+  al_mix_warn:"Investor/innen eines einzigen Profils verfügen möglicherweise nicht über genügend Kapital für Folgerunden. Eine gemischte Investorenbasis ist eine strategische Überlegung für langfristiges Wachstum. (Snellman & Solal, 2023)",
+  lbl_priorities:"Was ist dir beim Profil eines Investors / einer Investorin wichtig?",
+  lbl_priorities_sub:"Ordne jedes Kriterium von 1 (höchste Priorität) bis 5 (niedrigste) ein. Trage im leeren Feld eine eigene Priorität ein, falls dir etwas anderes wichtiger ist.",
+  crit_age:"Alter", crit_gender:"Geschlecht", crit_nationality:"Nationalität", crit_fund_amount:"Typische Investitionshöhe",
+  th_priority_rank:"Priorität",
+  ph_custom_priority:"Deine eigene Priorität (z. B. Branchenexpertise)",
+  q_stage:"Für welche Phase sammelst du Kapital?",
+  q_stage_sub:"Dies bestimmt, welche Investor/innen relevant für die Ansprache sind.",
+  q_sector:"In welchen Branchen ist dein Unternehmen tätig?",
+  q_sector_sub:"Wähle alle zutreffenden Optionen. Investor/innen haben oft feste Branchenvorgaben.",
+  sec_deeptech:"Deep Tech", sec_saas:"SaaS / B2B", sec_consumer:"Konsumgüter",
+  sec_health:"Gesundheit / MedTech", sec_climate:"Klima / Green Tech", sec_social:"Sozialer Impact", sec_fintech:"Fintech",
+  lbl_describe_sector:"Beschreibe deine Branche:",
+  q_geo:"Wo sitzen deine Zielinvestor/innen?",
+  q_geo_sub:"Wähle alle zutreffenden Optionen.",
+  geo_global:"Global / ortsunabhängig",
+  lbl_specific_investors:"Gibt es bestimmte Investor/innen oder Fonds, die du ansprechen möchtest? (optional)",
+  ph_geo_notes:"z. B. Point Nine Capital, HV Capital, b2venture...",
+  q_netsize:"Wie groß ist dein Netzwerk?",
+  q_netsize_sub:"Verschiebe den Regler, um die ungefähre Größe deines beruflichen Netzwerks anzugeben. Du bist der Punkt in der Mitte.",
+  net_small:"Sehr klein", net_large:"Sehr groß",
+  lbl_people_in_network:"ungefähre Kontakte in deinem Netzwerk",
+  q_warmth:"Wie nah stehst du deinen aktuellen (/ angepeilten) Investor/innen?",
+  q_warmth_sub:"Sei ehrlich. Wenig bis kein Zugang bedeutet, dass dein erster Schritt der Aufbau von Brücken ist, nicht das direkte Anschreiben von Investor/innen.",
+  lbl_cold:"Kein Zugang", lbl_hot:"Direkter Zugang",
+  tip_warmth_scale:"Bedeutung der Skala: 1 = keine relevanten Kontakte · 2 = schwacher oder entfernter Zugang · 3 = einige indirekte Verbindungen über andere · 4 = ein paar aktive, warme Wege · 5 = direkte, aktive Beziehung zum Investor / zur Investorin.",
+  al_warmth_cold:"Wenig bis kein Zugang bedeutet: Konzentriere dich zuerst auf Vermittler/innen — Berater/innen, Alumni, Professor/innen, die dich kennen. Schreibe Investor/innen nicht kalt aus dem Stand an. (Howell & Nanda, 2024)",
+  q_voucher:"Hast du jemanden, der proaktiv für dich bürgen würde?",
+  q_voucher_sub:"Bürgen bedeutet, dass diese Person unaufgefordert einem Investor / einer Investorin schreibt: „Du solltest diese/n Gründer/in treffen\" — nicht nur zustimmt, wenn du fragst.",
+  opt_voucher_yes:"Ja — das macht schon jemand für mich",
+  opt_voucher_ask:"Ich muss fragen — es passiert nicht von selbst",
+  opt_voucher_no:"Nein — ich habe niemanden wie diese Person",
+  al_voucher_tip:"Diese Lücke lässt sich schließen. Frag noch heute direkt eine vertraute Beraterperson: „Wärst du bereit, mich warm vorzustellen?\" Die meisten Menschen sagen Ja, wenn man klar fragt. (Howell & Nanda, 2024)",
+  q_signals:"Welche glaubwürdigen Signale hast du?",
+  q_signals_sub:"Wähle alle zutreffenden Optionen.",
+  tip_signals_def:"Ein glaubwürdiges Signal ist ein Nachweis, den andere nutzen können, um sicher für dich zu bürgen — es senkt das soziale Risiko, dich weiterzuempfehlen.",
+  tip_mrr_def:"MRR = Monthly Recurring Revenue (monatlich wiederkehrender Umsatz) — das planbare Einkommen, das du jeden Monat aus Abonnements oder wiederkehrenden Kund/innen erzielst.",
+  sig_revenue:"Umsatz / MRR", sig_customers:"Namhafte Kund/innen", sig_awards:"Auszeichnungen oder Presse",
+  sig_exit:"Früherer Exit", sig_accelerator:"Accelerator oder Programm", sig_advisor:"Namhafte/r Berater/in",
+  sig_none:"Noch keine",
+  lbl_describe_signal:"Beschreibe dein Signal:",
+  q_bridges:"Kartiere deine Brückenkontakte",
+  q_bridges_sub:"Liste Personen auf, die dich Investor/innen vorstellen könnten. Sei realistisch bei der Einschätzung der Verbindungsstärke.",
+  th_name:"Name", th_relation:"Beziehung", th_can_intro:"Kann vorstellen bei", th_strength:"Stärke",
+  ph_name:"z. B. Prof. Müller", ph_fund:"Investor / Fonds",
+  rel_options:["Berater/in","Investor/in","Accelerator-Alumni","Mentor/in","Professor/in","Kolleg/in","Sonstiges"],
+  str_options:["Stark","Mittel","Schwach"],
+  add_contact:"Kontakt hinzufügen",
+  privacy_note:"Deine Daten werden nirgendwo erfasst oder gespeichert — nichts, was du hier eingibst, verlässt dein Gerät. Diese Notizen sind nur für dich, um deine nächsten Schritte zu planen.",
+  q_narrative:"Hast du deinen Pitch für verschiedene Investorentypen angepasst?",
+  q_narrative_sub:"Unterschiedliche Investor/innen reagieren auf unterschiedliche Framings — Impact-Investor/innen, Branchenspezialist/innen und generalistische VCs benötigen jeweils andere Schwerpunkte.",
+  opt_narrative_yes:"Ja — ich habe verschiedene Versionen bereit",
+  opt_narrative_one:"Ich habe eine Version für alle",
+  opt_narrative_no:"Noch nicht",
+  tip_narrative:"Vorschlag: Bereite drei kurze Versionen vor — eine problemorientiert, eine traktionsorientiert, eine wirkungsorientiert. Wechsle je nachdem, mit wem du sprichst.",
+  q_contacted:"Wie viele Investor/innen hast du bereits kontaktiert?",
+  q_contacted_sub:"Eine ehrliche Zählung hilft dir zu sehen, wo du im Prozess stehst.",
+  lbl_investors:" Investor/innen",
+  q_method:"Wie sprichst du Personen an?",
+  q_method_sub:"Wähle alle zutreffenden Optionen.",
+  meth_cold:"Kaltakquise per E-Mail (ohne vorherigen Kontakt)", meth_warm:"Warme Vorstellung (über einen gemeinsamen Kontakt)", meth_linkedin:"LinkedIn",
+  meth_events:"Events und Pitches", meth_platform:"Plattform (OpenVC etc.)", meth_none:"Noch nicht begonnen",
+  lbl_describe_method:"Beschreibe deinen Ansatz:",
+  tip_method_warm_cold:"Kaltakquise bedeutet, jemanden ohne vorherigen Kontakt oder Vorstellung anzuschreiben. Warme Ansprache bedeutet, die Person über einen gemeinsamen Kontakt zu erreichen, der für dich bürgen kann.",
+  al_method_cold:"Kaltakquise hat in der Frühphase eine sehr niedrige Erfolgsquote. Eine warme Vorstellung ist etwa zwanzig kalte E-Mails wert. Aktiviere zuerst deine Brückenkontakte.",
+  q_followup:"Hast du ein Follow-up-System eingerichtet?",
+  q_followup_sub:"Die meisten Investorenbeziehungen brauchen fünf bis sieben Kontaktpunkte bis zum Abschluss. Ohne Nachverfolgung erkalten warme Leads unbemerkt.",
+  opt_fu_crm:"Ja — ein CRM, ein Customer-Relationship-Management-Tool (z. B. HubSpot, Affinity)",
+  opt_fu_sheet:"Ja — eine Tabelle mit nächsten Handlungsterminen",
+  opt_fu_memory:"Informell — im Kopf oder in Notizen",
+  opt_fu_no:"Noch kein System",
+  tip_followup_motivation:"Ein einfacher Tracker macht oft den Unterschied zwischen einem Deal, der abgeschlossen wird, und einem, der versandet. Kleine, konsequente Nachverfolgung summiert sich — du brauchst nichts Ausgefallenes, um anzufangen.",
+  al_followup_warn:"Setze für jede/n Investor/in, mit dem/der du in Kontakt bist, eine Follow-up-Erinnerung — mit konkretem Datum und nächster Handlung. Die meisten Deals gehen an Schweigen verloren, nicht an Ablehnung.",
+  q_pipeline:"Verfolge die Investor/innen, die du ansprichst",
+  q_pipeline_sub:"Füge alle hinzu, die du bei dieser Veranstaltung getroffen hast oder ansprechen möchtest.",
+  investor_label:"Investor/in",
+  lbl_status:"Status", lbl_how_intro:"Wie vorgestellt", lbl_followup_by:"Follow-up bis", lbl_next_action:"Nächste Aktion",
+  pipe_status:["Nicht kontaktiert","Angeschrieben","Geantwortet","Meeting vereinbart","Abgelehnt"],
+  pipe_intro:["Warme Vorstellung","Kalte E-Mail","Bei dieser Veranstaltung getroffen","LinkedIn","Plattform"],
+  add_investor:"Investor/in hinzufügen",
+  lbl_network_map:"Deine Netzwerkkarte",
+  lbl_map_hint:"Die Farbe zeigt die Nähe — Rot ist warm/nah, Blau ist kalt/entfernt.",
   lbl_readiness:"Bereitschaftswert",
   lbl_readiness_score:"von 100",
   lbl_bridges:"Brückenkontakte kartiert",
@@ -840,6 +977,41 @@ T.de = {
   lbl_todo:"Deine To-do-Liste",
   lbl_export:"Canvas speichern",
   btn_pdf:"Als PDF speichern", btn_csv:"Als CSV exportieren", btn_copy:"Zusammenfassung kopieren",
+  lbl_rate_tool:"Bewerte dieses Tool",
+  q_rate_tool_sub:"Wie hilfreich war (oder könnte) dieses Tool für dein Fundraising-Networking sein?",
+  rating_privacy_note:"Wenn du eine Bewertung abschickst, speichern wir nur deine Bewertung und die Pronomen, die du zu Beginn dieses Canvas ausgewählt hast — sonst nichts. Dies sind die einzigen Daten, die wir erfassen, und sie werden nur genutzt, um zukünftige Versionen dieses Tools zu verbessern.",
+  btn_submit_rating:"Bewertung abschicken",
+  toast_rating_thanks:"Danke für deine Bewertung!",
+  toast_rating_unconfigured:"Danke! (Das Bewertungsformular ist noch nicht verbunden — bitte den Website-Betreiber informieren, die Einrichtung abzuschließen.)",
+  stage_labels:["Pre-Seed","Seed","Serie A","Serie B","Serie C+"],
+  net_labels:["~10","~50","~150","~500","1000+"],
+  warmth_labels:["Kein Zugang","Schwacher Zugang","Gemischter Zugang","Ziemlich warm","Direkter Zugang"],
+  tip_finish_deck:"Stelle dein Pitch Deck fertig.",
+  tip_set_goal:"Lege einen konkreten Fundraising-Betrag und Mittelverwendung fest.",
+  tip_practice_pitch:"Übe, präventionsorientierte Fragen als wachstumsorientierte Antworten umzuformulieren.",
+  tip_build_longlist:"Erstelle eine recherchierte Investoren-Longlist (10+ Namen).",
+  tip_ask_voucher:"Bitte noch heute einen vertrauten Kontakt, für dich zu bürgen.",
+  tip_diversify_mix:"Erweitere deine Investorenauswahl über ein einzelnes Profil hinaus.",
+  tip_strong_readiness:"Starke Bereitschaft. Konzentriere dich darauf, deinen Ansprache-Plan umzusetzen.",
+  lbl_no_contacts:"Noch keine Kontakte hinzugefügt.",
+  lbl_no_investors:"Noch keine Investor/innen erfasst.",
+  todo_finish_deck:"Stelle dein Pitch Deck fertig — das bringt dir bis zu +25 % auf deinen Bereitschaftswert!",
+  todo_set_goal:"Definiere einen konkreten Fundraising-Betrag und Meilenstein — das bringt dir bis zu +25 % auf deinen Bereitschaftswert!",
+  todo_build_longlist:"Erstelle eine Investoren-Longlist mit 10+ Namen — das bringt dir bis zu +25 % auf deinen Bereitschaftswert!",
+  todo_practice_pitch:"Übe deinen zweiminütigen Pitch, bis er sich natürlich anfühlt — das bringt dir bis zu +25 % auf deinen Bereitschaftswert!",
+  todo_ask_voucher:"Bitte eine vertraute Beraterperson, für dich zu bürgen — ein einziges warmes Wort kann Türen öffnen, die reine Kaltakquise nicht öffnen kann.",
+  todo_setup_followup:"Richte ein Follow-up-Tracking-System ein — das macht aus einem guten Meeting eine abgeschlossene Runde.",
+  todo_follow_up_with:"Folge nach bei {name} — jeder aktivierte warme Kontakt bringt dich näher an ein Ja.",
+  todo_keep_going:"Weiter so — dein Canvas sieht solide aus. Setze deinen Ansprache-Plan um.",
+  csv_field:"Feld", csv_value:"Wert", csv_pronouns:"Pronomen", csv_role:"Rolle", csv_goal:"Ziel", csv_deck:"Deck",
+  csv_longlist:"Longlist", csv_pitch_confidence:"Pitch-Sicherheit", csv_stage:"Phase", csv_network_size:"Netzwerkgröße",
+  csv_network_warmth:"Netzwerknähe", csv_voucher:"Bürgschaft", csv_investor_mix:"Investorenmischung",
+  csv_outreach_method:"Ansprachemethode", csv_followup_system:"Follow-up-System",
+  clip_title:"ZUSAMMENFASSUNG NETWORKING-CANVAS",
+  clip_pronouns:"Pronomen: ", clip_role:"Rolle: ", clip_goal:"Ziel: ", clip_deck:"Pitch Deck: ", clip_longlist:"Longlist: ",
+  clip_warmth:"Netzwerknähe: ", clip_voucher:"Bürgschaft: ", clip_followup:"Follow-up: ",
+  toast_summary_copied:"Zusammenfassung kopiert", toast_use_print:"Zum Speichern die Druckfunktion nutzen",
+  lbl_you:"Du", tpl_people_count:"{n} Personen", tpl_contacts_count:"{n} Kontakte", tpl_network_label:"Netzwerk: {warmth}",
 };
 // Spanish translation
 T.es = {
@@ -855,28 +1027,174 @@ T.es = {
   btn_view_insights:"Ver mis resultados",
   btn_edit:"Editar",
   q_pronouns:"¿Cuáles son tus pronombres?",
-  q_pronouns_sub:"Esto nos ayuda a personalizar tus resultados. Nada se almacena fuera de esta sesión.",
-  opt_she:"Ella", opt_he:"Él", opt_they:"Elle", opt_prefer_not:"Prefiero no decir",
+  q_pronouns_sub:"Esto nos ayuda a personalizar tus resultados. No se almacena nada fuera de esta sesión.",
+  opt_she:"Ella / la", opt_he:"Él / lo", opt_they:"Elle / le", opt_prefer_not:"Prefiero no decirlo",
   q_role:"¿Qué te trae a este evento?",
   q_role_sub:"Selecciona el rol que mejor te describe hoy.",
   opt_role_founder:"Fundador/a — captando o preparando una ronda",
   opt_role_support:"Organización de apoyo (incubadora, aceleradora)",
   opt_role_university:"Programa universitario de apoyo a emprendedores",
   opt_role_researcher:"Investigador/a",
-  opt_role_investor:"Business angel o capital riesgo",
+  opt_role_investor:"Business angel o inversor/a de capital riesgo",
+  opt_other:"Otro",
+  lbl_founder_stage:"¿En qué etapa se encuentra tu proyecto?",
+  lbl_support_focus:"¿Cuál es tu principal área de enfoque?",
+  lbl_university_focus:"¿En qué se centra vuestro programa?",
+  lbl_researcher_focus:"¿Cuál es tu área de investigación?",
+  lbl_investor_type:"¿Qué tipo de inversor/a eres?",
+  lbl_other_role:"Describe tu rol:",
+  opt_angel:"Business angel", opt_vc:"Inversor/a de capital riesgo", opt_cv:"Capital riesgo corporativo",
+  opt_early:"Etapa temprana (pre-seed / seed)", opt_growth:"Crecimiento (Serie A en adelante)", opt_all_stages:"Todas las etapas",
   q_goal:"¿Has definido un objetivo claro de fundraising?",
-  q_goal_sub:"Por ejemplo: Captar 300.000 € en ronda seed para contratar dos ingenieros y alcanzar 50.000 € MRR en Q4.",
-  opt_goal_yes:"Sí — importe específico y uso de fondos",
-  opt_goal_vague:"Tengo una idea aproximada pero nada concreto",
+  q_goal_sub:"Por ejemplo: Captar 300.000 € en una ronda seed para contratar a dos ingenieros y alcanzar 50.000 € de MRR para el cuarto trimestre.",
+  opt_goal_yes:"Sí — importe específico y uso de los fondos",
+  opt_goal_vague:"Tengo una idea aproximada, pero nada concreto todavía",
   opt_goal_no:"Todavía no",
-  al_goal_warn:"Según estudios, los inversores preguntan 'cuánto y para qué' en los primeros dos minutos. Define un importe y un hito concretos antes de contactar — las respuestas vagas transmiten falta de preparación.",
+  al_goal_warn:"Según estudios, los inversores preguntan «¿cuánto y para qué?» en los primeros dos minutos. Define un importe y un hito concretos antes de contactar — las respuestas vagas transmiten falta de preparación.",
+  q_deck:"¿Tienes lista tu presentación (pitch deck)?",
+  q_deck_sub:"Los inversores esperan una presentación antes de una primera llamada. Una versión de seis diapositivas es mejor que ninguna.",
+  opt_deck_yes:"Sí, está lista", opt_deck_draft:"Tengo un borrador en marcha", opt_deck_no:"Todavía no",
+  al_deck_warn:"Una presentación es lo que convierte una presentación cálida en una primera llamada. Incluso una versión sencilla de seis diapositivas te sitúa en una posición más fuerte que presentarte sin nada.",
+  al_deck_ok:"Bien. Asegúrate de que empiece con el problema, no con el producto.",
+  al_deck_info:"Termina el borrador antes de contactar — incluso una versión sencilla ayuda.",
+  q_longlist:"¿Has elaborado una lista larga de al menos diez inversores?",
+  q_longlist_sub:"Usa OpenVC, Crunchbase o NFX Signal para filtrar por etapa, sector y geografía.",
+  opt_longlist_yes:"Sí — una lista investigada", opt_longlist_partial:"Algunos nombres, pero sin sistematizar", opt_longlist_no:"Todavía no",
+  quote_longlist:"Cada nombre en tu lista es una puerta que ya sabes cómo tocar. Investigar hoy te ahorra diez rechazos mañana.",
+  q_pitch:"¿Qué tan seguro/a te sientes con tu pitch verbal de dos minutos?",
+  q_pitch_sub:"Evalúate con honestidad. Conocer tu punto de partida es más útil que una suposición optimista.",
+  lbl_not_confident:"Poco seguro/a", lbl_very_confident:"Muy seguro/a",
+  tip_pitch:"Sugerencia: practica frente al espejo, grábate con el móvil o usa herramientas como Yoodli o Speeko para recibir feedback de IA sobre tu forma de presentar.",
+  al_pitch_info:"Los inversores suelen hacer a los fundadores preguntas centradas en la prevención (\"¿qué podría salir mal?\"). Practica reformularlas como respuestas orientadas al crecimiento antes de presentar tu pitch.",
+  q_mix:"¿Estás apuntando a una combinación de perfiles de inversores?",
+  q_mix_sub:"La investigación demuestra que esto importa para tu trayectoria de fundraising a largo plazo, no solo por razones de diversidad.",
+  opt_mix_yes:"Sí — apunto a una combinación diversa",
+  opt_mix_female:"Mayormente o solo inversores de un único perfil hasta ahora",
+  opt_mix_no:"Todavía no lo he pensado",
+  al_mix_warn:"Los inversores de un único perfil pueden no controlar suficiente capital para rondas posteriores. Contar con una base de inversores mixta es una consideración estratégica para el crecimiento a largo plazo. (Snellman & Solal, 2023)",
+  lbl_priorities:"¿Qué te importa del perfil de un inversor?",
+  lbl_priorities_sub:"Clasifica cada criterio de 1 (máxima prioridad) a 5 (mínima). Añade tu propia prioridad en el campo en blanco si algo más te importa más.",
+  crit_age:"Edad", crit_gender:"Género", crit_nationality:"Nacionalidad", crit_fund_amount:"Importe que suelen invertir",
+  th_priority_rank:"Prioridad",
+  ph_custom_priority:"Tu propia prioridad (p. ej. experiencia en el sector)",
+  q_stage:"¿Para qué etapa estás captando fondos?",
+  q_stage_sub:"Esto determina qué inversores son relevantes para contactar.",
+  q_sector:"¿En qué sectores opera tu proyecto?",
+  q_sector_sub:"Selecciona todos los que correspondan. Los inversores suelen tener mandatos sectoriales estrictos.",
+  sec_deeptech:"Deep Tech", sec_saas:"SaaS / B2B", sec_consumer:"Consumo",
+  sec_health:"Salud / MedTech", sec_climate:"Clima / Green Tech", sec_social:"Impacto social", sec_fintech:"Fintech",
+  lbl_describe_sector:"Describe tu sector:",
+  q_geo:"¿Dónde se ubican tus inversores objetivo?",
+  q_geo_sub:"Selecciona todos los que correspondan.",
+  geo_global:"Global / remoto",
+  lbl_specific_investors:"¿Hay inversores o fondos específicos a los que apuntas? (opcional)",
+  ph_geo_notes:"p. ej. Point Nine Capital, HV Capital, b2venture...",
+  q_netsize:"¿Qué tamaño tiene tu red de contactos?",
+  q_netsize_sub:"Arrastra el control deslizante para indicar el tamaño aproximado de tu red profesional. Tú eres el punto central.",
+  net_small:"Muy pequeña", net_large:"Muy grande",
+  lbl_people_in_network:"contactos aproximados en tu red",
+  q_warmth:"¿Qué tan cerca estás de tus inversores actuales (/ objetivo)?",
+  q_warmth_sub:"Sé honesto/a. Poco o ningún acceso significa que tu primer paso es construir puentes, no escribir directamente a los inversores.",
+  lbl_cold:"Sin acceso", lbl_hot:"Acceso directo",
+  tip_warmth_scale:"Significado de la escala: 1 = sin conexiones relevantes · 2 = acceso débil o distante · 3 = algunas conexiones indirectas a través de otros · 4 = algunas vías cálidas activas · 5 = relación directa y activa con el inversor.",
+  al_warmth_cold:"Poco o ningún acceso significa que debes centrarte primero en conectores — asesores, antiguos compañeros, profesores que te conozcan. No escribas en frío a los inversores partiendo de cero. (Howell & Nanda, 2024)",
+  q_voucher:"¿Tienes a alguien que te recomendaría de forma proactiva?",
+  q_voucher_sub:"Recomendar significa que esa persona escribe sin que se lo pidas a un inversor diciendo «deberías conocer a este/a fundador/a» — no solo acepta cuando se lo pides.",
+  opt_voucher_yes:"Sí — alguien ya hace esto por mí",
+  opt_voucher_ask:"Tengo que pedirlo — no ocurre espontáneamente",
+  opt_voucher_no:"No — no tengo a nadie así",
+  al_voucher_tip:"Esta brecha se puede cerrar. Pide hoy mismo a un asesor de confianza: «¿Estarías dispuesto/a a hacerme una presentación cálida?». La mayoría de las personas dicen que sí cuando se les pregunta con claridad. (Howell & Nanda, 2024)",
+  q_signals:"¿Qué señales creíbles tienes?",
+  q_signals_sub:"Selecciona todas las que correspondan.",
+  tip_signals_def:"Una señal creíble es una evidencia que otros pueden usar para recomendarte con confianza — reduce el riesgo social de referirte.",
+  tip_mrr_def:"MRR = Ingresos Recurrentes Mensuales (Monthly Recurring Revenue) — el ingreso predecible que recibes cada mes por suscripciones o clientes recurrentes.",
+  sig_revenue:"Ingresos / MRR", sig_customers:"Clientes reconocidos", sig_awards:"Premios o prensa",
+  sig_exit:"Salida (exit) previa", sig_accelerator:"Aceleradora o programa", sig_advisor:"Asesor/a destacado/a",
+  sig_none:"Ninguna todavía",
+  lbl_describe_signal:"Describe tu señal:",
+  q_bridges:"Mapea tus contactos puente",
+  q_bridges_sub:"Enumera personas que podrían presentarte a inversores. Sé realista sobre la fuerza de la conexión.",
+  th_name:"Nombre", th_relation:"Relación", th_can_intro:"Puede presentar a", th_strength:"Fuerza",
+  ph_name:"p. ej. Prof. Müller", ph_fund:"Inversor / fondo",
+  rel_options:["Asesor/a","Inversor/a","Antiguo/a de aceleradora","Mentor/a","Profesor/a","Colega","Otro"],
+  str_options:["Fuerte","Media","Débil"],
+  add_contact:"Añadir contacto",
+  privacy_note:"Tus datos no se recopilan ni se almacenan en ningún sitio — nada de lo que escribas aquí sale de tu dispositivo. Estas notas son solo para ti, para ayudarte a planificar tus próximos pasos.",
+  q_narrative:"¿Has adaptado tu pitch para distintos tipos de inversores?",
+  q_narrative_sub:"Distintos inversores responden a distintos enfoques — los inversores de impacto, los especialistas de sector y los VC generalistas necesitan un énfasis diferente.",
+  opt_narrative_yes:"Sí — tengo varias versiones listas",
+  opt_narrative_one:"Tengo una versión para todos",
+  opt_narrative_no:"Todavía no",
+  tip_narrative:"Sugerencia: prepara tres versiones cortas — una centrada en el problema, otra en la tracción y otra en el impacto. Cambia según con quién estés hablando.",
+  q_contacted:"¿A cuántos inversores has contactado ya?",
+  q_contacted_sub:"Un recuento honesto te ayuda a ver en qué punto del proceso estás.",
+  lbl_investors:" inversores",
+  q_method:"¿Cómo abordas a las personas para el contacto?",
+  q_method_sub:"Selecciona todas las que correspondan.",
+  meth_cold:"Correo en frío (sin conexión previa)", meth_warm:"Presentación cálida (a través de un contacto mutuo)", meth_linkedin:"LinkedIn",
+  meth_events:"Eventos y pitches", meth_platform:"Plataforma (OpenVC, etc.)", meth_none:"Todavía no he empezado",
+  lbl_describe_method:"Describe tu enfoque:",
+  tip_method_warm_cold:"El contacto en frío significa escribir a alguien sin conexión previa ni presentación. El contacto cálido significa llegar a esa persona a través de un contacto mutuo que puede recomendarte.",
+  al_method_cold:"El contacto en frío tiene una conversión muy baja en etapas tempranas. Una presentación cálida vale aproximadamente veinte correos en frío. Activa primero tus contactos puente.",
+  q_followup:"¿Tienes un sistema de seguimiento implementado?",
+  q_followup_sub:"La mayoría de las relaciones con inversores requieren de cinco a siete contactos para cerrarse. Sin seguimiento, los contactos cálidos se enfrían sin que te des cuenta.",
+  opt_fu_crm:"Sí — un CRM, una herramienta de gestión de relaciones con clientes (p. ej. HubSpot, Affinity)",
+  opt_fu_sheet:"Sí — una hoja de cálculo con fechas de próximas acciones",
+  opt_fu_memory:"De forma informal — en mi cabeza o en notas",
+  opt_fu_no:"Todavía sin sistema",
+  tip_followup_motivation:"Un sistema de seguimiento sencillo suele marcar la diferencia entre un acuerdo que se cierra y uno que se desvanece. El seguimiento constante y pequeño se acumula — no necesitas nada sofisticado para empezar.",
+  al_followup_warn:"Configura un recordatorio de seguimiento para cada inversor con el que estés en contacto — con una fecha y una acción concretas. La mayoría de los acuerdos se pierden por silencio, no por rechazo.",
+  q_pipeline:"Haz seguimiento de los inversores que estás persiguiendo",
+  q_pipeline_sub:"Añade a cualquiera que hayas conocido en este evento o que planees contactar.",
+  investor_label:"Inversor/a",
+  lbl_status:"Estado", lbl_how_intro:"Cómo se presentó", lbl_followup_by:"Seguimiento antes de", lbl_next_action:"Próxima acción",
+  pipe_status:["Sin contactar","Contactado","Ha respondido","Reunión concertada","Descartado"],
+  pipe_intro:["Presentación cálida","Correo en frío","Conocido en este evento","LinkedIn","Plataforma"],
+  add_investor:"Añadir inversor/a",
+  lbl_network_map:"Tu mapa de red",
+  lbl_map_hint:"El color muestra la cercanía — el rojo es cálido/cercano, el azul es frío/distante.",
   lbl_readiness:"Puntuación de preparación",
   lbl_readiness_score:"sobre 100",
   lbl_bridges:"Contactos puente mapeados",
   lbl_pipeline:"Pipeline de inversores",
   lbl_todo:"Tu lista de tareas",
-  lbl_export:"Guardar canvas",
+  lbl_export:"Guardar tu canvas",
   btn_pdf:"Guardar como PDF", btn_csv:"Exportar CSV", btn_copy:"Copiar resumen",
+  lbl_rate_tool:"Valora esta herramienta",
+  q_rate_tool_sub:"¿Qué tan útil ha sido, o podría ser, esta herramienta para tu networking de fundraising?",
+  rating_privacy_note:"Si envías una valoración, solo guardamos tu valoración y los pronombres que elegiste al inicio de este canvas — nada más. Estos son los únicos datos que recopilamos, y se usan solo para mejorar futuras versiones de esta herramienta.",
+  btn_submit_rating:"Enviar valoración",
+  toast_rating_thanks:"¡Gracias por tu valoración!",
+  toast_rating_unconfigured:"¡Gracias! (El formulario de valoración todavía no está conectado — pide al propietario del sitio que termine la configuración.)",
+  stage_labels:["Pre-seed","Seed","Serie A","Serie B","Serie C+"],
+  net_labels:["~10","~50","~150","~500","1000+"],
+  warmth_labels:["Sin acceso","Acceso débil","Acceso mixto","Bastante cálido","Acceso directo"],
+  tip_finish_deck:"Termina tu presentación (pitch deck).",
+  tip_set_goal:"Define un importe de captación y un uso de fondos específicos.",
+  tip_practice_pitch:"Practica reformular las preguntas de prevención como respuestas de crecimiento.",
+  tip_build_longlist:"Elabora una lista larga investigada de inversores (10 o más nombres).",
+  tip_ask_voucher:"Pide hoy mismo a un contacto de confianza que te recomiende.",
+  tip_diversify_mix:"Diversifica tus inversores objetivo más allá de un único perfil.",
+  tip_strong_readiness:"Buena preparación. Concéntrate en ejecutar tu plan de contacto.",
+  lbl_no_contacts:"Todavía no se han añadido contactos.",
+  lbl_no_investors:"Todavía no se ha registrado ningún inversor.",
+  todo_finish_deck:"Termina o completa tu presentación — esto suma hasta un +25 % a tu puntuación de preparación.",
+  todo_set_goal:"Define un importe y un hito de fundraising concretos — esto suma hasta un +25 % a tu puntuación de preparación.",
+  todo_build_longlist:"Elabora una lista larga de inversores con 10 o más nombres — esto suma hasta un +25 % a tu puntuación de preparación.",
+  todo_practice_pitch:"Practica tu pitch de dos minutos hasta que se sienta natural — esto suma hasta un +25 % a tu puntuación de preparación.",
+  todo_ask_voucher:"Pide a un asesor de confianza que te recomiende — una sola palabra cálida puede abrir puertas que el contacto en frío por sí solo no puede.",
+  todo_setup_followup:"Configura un sistema de seguimiento — esto es lo que convierte una buena reunión en una ronda cerrada.",
+  todo_follow_up_with:"Haz seguimiento con {name} — cada contacto cálido que actives te acerca más a un sí.",
+  todo_keep_going:"Sigue así — tu canvas se ve sólido. Ejecuta tu plan de contacto.",
+  csv_field:"Campo", csv_value:"Valor", csv_pronouns:"Pronombres", csv_role:"Rol", csv_goal:"Objetivo", csv_deck:"Presentación",
+  csv_longlist:"Lista larga", csv_pitch_confidence:"Confianza en el pitch", csv_stage:"Etapa", csv_network_size:"Tamaño de la red",
+  csv_network_warmth:"Cercanía de la red", csv_voucher:"Recomendación", csv_investor_mix:"Mezcla de inversores",
+  csv_outreach_method:"Método de contacto", csv_followup_system:"Sistema de seguimiento",
+  clip_title:"RESUMEN DEL CANVAS DE NETWORKING",
+  clip_pronouns:"Pronombres: ", clip_role:"Rol: ", clip_goal:"Objetivo: ", clip_deck:"Presentación: ", clip_longlist:"Lista larga: ",
+  clip_warmth:"Cercanía de red: ", clip_voucher:"Recomendación: ", clip_followup:"Seguimiento: ",
+  toast_summary_copied:"Resumen copiado", toast_use_print:"Usa la impresión para guardar",
+  lbl_you:"Tú", tpl_people_count:"{n} personas", tpl_contacts_count:"{n} contactos", tpl_network_label:"Red: {warmth}",
 };
 // ═══════════════════════════════════════════════
 // STATE & LANG
@@ -940,6 +1258,22 @@ function populateDynamicElements() {
   const wa = document.getElementById('al-warmth');
   if (wa) wa.textContent = L.al_warmth_cold;
   populatePriorityRows();
+  // Stage slider step labels + current stage label
+  document.querySelectorAll('#stage-steps .slider-bar-step .step-lbl').forEach((el, i) => {
+    el.textContent = L.stage_labels[i] || '';
+  });
+  const stageRange = document.getElementById('stage-range');
+  const stageLbl = document.getElementById('stage-lbl');
+  if (stageRange && stageLbl) stageLbl.textContent = L.stage_labels[parseInt(stageRange.value) - 1] || '';
+  // Network size slider label + ring label
+  const netRange = document.getElementById('net-size-range');
+  if (netRange) {
+    const v = parseInt(netRange.value) || 1;
+    const netNum = document.getElementById('net-size-num');
+    if (netNum) netNum.textContent = NET_LABELS[v - 1];
+    const ringLbl = document.getElementById('net-ring-lbl');
+    if (ringLbl) ringLbl.textContent = (L.tpl_people_count || '{n} people').replace('{n}', NET_LABELS[v - 1]);
+  }
 }
 function populatePriorityRows() {
   document.querySelectorAll('#priorities-list .priority-row').forEach(row => {
@@ -1070,7 +1404,7 @@ function netSizeChange(el) {
   const ring = document.getElementById('net-active-ring');
   const lbl = document.getElementById('net-ring-lbl');
   if (ring) { ring.setAttribute('r', r); }
-  if (lbl) { lbl.setAttribute('y', 130 - r - 8); lbl.textContent = NET_LABELS[v-1] + ' people'; }
+  if (lbl) { lbl.setAttribute('y', 130 - r - 8); lbl.textContent = (L.tpl_people_count||'{n} people').replace('{n}', NET_LABELS[v-1]); }
   document.getElementById('net-size-num').textContent = NET_LABELS[v - 1];
 }
 function checkMethodAl() {
@@ -1151,9 +1485,9 @@ function buildNetworkMap() {
     </defs>
     <circle cx="${cx}" cy="${cy}" r="${networkR}" fill="url(#net-grad)" stroke="${col}" stroke-width="2"/>
     <circle cx="${cx}" cy="${cy}" r="14" fill="var(--clay-dark)"/>
-    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans" font-weight="700">You</text>
-    <text x="${cx}" y="${cy - networkR - 10}" text-anchor="middle" font-size="11" fill="${col}" font-family="DM Sans" font-weight="600">${NET_LABELS[size-1]} contacts</text>
-    <text x="${cx}" y="${cy + networkR + 18}" text-anchor="middle" font-size="11" fill="${col}" font-family="DM Sans">${L.warmth_labels[warmth-1]||''} network</text>
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans" font-weight="700">${L.lbl_you||'You'}</text>
+    <text x="${cx}" y="${cy - networkR - 10}" text-anchor="middle" font-size="11" fill="${col}" font-family="DM Sans" font-weight="600">${(L.tpl_contacts_count||'{n} contacts').replace('{n}', NET_LABELS[size-1])}</text>
+    <text x="${cx}" y="${cy + networkR + 18}" text-anchor="middle" font-size="11" fill="${col}" font-family="DM Sans">${(L.tpl_network_label||'{warmth} network').replace('{warmth}', L.warmth_labels[warmth-1]||'')}</text>
   `;
   // Place bridge contacts as dots
   const rows = document.querySelectorAll('#bridges-body tr');
@@ -1180,15 +1514,15 @@ function buildReadiness() {
   const offset = circ - (circ * r / 100);
   setTimeout(() => { document.getElementById('ready-ring').style.strokeDashoffset = offset; }, 100);
   const tips = [];
-  if (deck !== 'yes') tips.push({ t:'Finish your pitch deck.' });
-  if (goal !== 'yes') tips.push({ t:'Set a specific raise amount and use of funds.' });
-  if (pitch < 4) tips.push({ t:'Practise reframing prevention questions as growth answers.', ref:'Kanze et al., 2018' });
-  if (longlist !== 'yes') tips.push({ t:'Build a researched investor longlist (10+ names).' });
-  if (state.voucher !== 'yes') tips.push({ t:'Ask one trusted contact to vouch for you today.', ref:'Howell & Nanda, 2024' });
-  if (state.inv_mix === 'female') tips.push({ t:'Diversify your investor targets beyond one profile.', ref:'Snellman & Solal, 2023' });
+  if (deck !== 'yes') tips.push({ t:L.tip_finish_deck });
+  if (goal !== 'yes') tips.push({ t:L.tip_set_goal });
+  if (pitch < 4) tips.push({ t:L.tip_practice_pitch, ref:'Kanze et al., 2018' });
+  if (longlist !== 'yes') tips.push({ t:L.tip_build_longlist });
+  if (state.voucher !== 'yes') tips.push({ t:L.tip_ask_voucher, ref:'Howell & Nanda, 2024' });
+  if (state.inv_mix === 'female') tips.push({ t:L.tip_diversify_mix, ref:'Snellman & Solal, 2023' });
   document.getElementById('tips-list').innerHTML = tips.length
     ? tips.map((tip, i) => `<div class="tip-item"><div class="tip-num">${i+1}</div><div class="tip-text">${tip.t}${tip.ref ? ` <span class="tip-ref">(${tip.ref})</span>` : ''}</div></div>`).join('')
-    : `<div class="tip-item"><div class="tip-num">✓</div><div class="tip-text">Strong readiness. Focus on executing your outreach plan.</div></div>`;
+    : `<div class="tip-item"><div class="tip-num">✓</div><div class="tip-text">${L.tip_strong_readiness}</div></div>`;
 }
 function buildBridgesSummary() {
   const rows = document.querySelectorAll('#bridges-body tr');
@@ -1205,7 +1539,7 @@ function buildBridgesSummary() {
     const str = sels[1]?.value || '';
     html += `<div class="todo-item"><div class="todo-lbl"><strong>${name}</strong> (${rel}) — ${fund} <span style="color:var(--clay);font-size:11px;">${str}</span></div></div>`;
   });
-  document.getElementById('bridges-summary').innerHTML = count ? html : `<div style="font-size:13px;color:var(--ink-light);">No contacts added yet.</div>`;
+  document.getElementById('bridges-summary').innerHTML = count ? html : `<div style="font-size:13px;color:var(--ink-light);">${L.lbl_no_contacts}</div>`;
 }
 function buildPipelineSummary() {
   const entries = document.querySelectorAll('#pipe-entries .pipe-entry');
@@ -1223,20 +1557,20 @@ function buildPipelineSummary() {
     const action = inputs[2]?.value || '';
     html += `<div class="todo-item"><div class="todo-lbl"><strong>${name}</strong> — ${status} — ${intro}<br><span style="color:var(--clay);font-size:11px;">${action}${date?' · '+date:''}</span></div></div>`;
   });
-  document.getElementById('pipeline-summary').innerHTML = count ? html : `<div style="font-size:13px;color:var(--ink-light);">No investors tracked yet.</div>`;
+  document.getElementById('pipeline-summary').innerHTML = count ? html : `<div style="font-size:13px;color:var(--ink-light);">${L.lbl_no_investors}</div>`;
 }
 function buildTodo() {
   const todos = [];
-  if (state.deck !== 'yes') todos.push('Finish or complete your pitch deck — this adds up to +25% to your readiness score!');
-  if (state.goal !== 'yes') todos.push('Define a specific fundraising amount and milestone — this adds up to +25% to your readiness score!');
-  if (state.longlist !== 'yes') todos.push('Build an investor longlist of 10+ names — this adds up to +25% to your readiness score!');
-  if ((state.pitch_conf || 3) < 4) todos.push('Practise your two-minute pitch until it feels natural — this adds up to +25% to your readiness score!');
-  if (state.voucher !== 'yes') todos.push('Ask one trusted advisor to vouch for you — a single warm word can open doors that outreach alone can\'t.');
-  if (!state.followup || state.followup === 'no' || state.followup === 'memory') todos.push('Set up a follow-up tracking system — this is what turns one good meeting into a closed round.');
+  if (state.deck !== 'yes') todos.push(L.todo_finish_deck);
+  if (state.goal !== 'yes') todos.push(L.todo_set_goal);
+  if (state.longlist !== 'yes') todos.push(L.todo_build_longlist);
+  if ((state.pitch_conf || 3) < 4) todos.push(L.todo_practice_pitch);
+  if (state.voucher !== 'yes') todos.push(L.todo_ask_voucher);
+  if (!state.followup || state.followup === 'no' || state.followup === 'memory') todos.push(L.todo_setup_followup);
   const rows = document.querySelectorAll('#bridges-body tr');
   rows.forEach(row => {
     const name = row.querySelector('input')?.value;
-    if (name) todos.push(`Follow up with ${name} — every warm contact you activate moves you closer to a yes.`);
+    if (name) todos.push(L.todo_follow_up_with.replace('{name}', name));
   });
   const entries = document.querySelectorAll('#pipe-entries .pipe-entry');
   entries.forEach(entry => {
@@ -1244,7 +1578,7 @@ function buildTodo() {
     const action = entry.querySelectorAll('input')[2]?.value;
     if (name && action) todos.push(`${name}: ${action}`);
   });
-  if (todos.length === 0) todos.push('Keep going — your canvas looks solid. Execute your outreach plan.');
+  if (todos.length === 0) todos.push(L.todo_keep_going);
   document.getElementById('todo-list').innerHTML = todos.map(t =>
     `<div class="todo-item"><input type="checkbox" class="todo-cb"><div class="todo-lbl">${t}</div></div>`
   ).join('');
@@ -1296,20 +1630,20 @@ function submitRating() {
 // ═══════════════════════════════════════════════
 function exportPDF() { window.print(); }
 function exportCSV() {
-  const rows = [['Field','Value'],
-    ['Pronouns', state.pronouns||''],
-    ['Role', state.role||''],
-    ['Goal', state.goal||''],
-    ['Deck', state.deck||''],
-    ['Longlist', state.longlist||''],
-    ['Pitch confidence', (state.pitch_conf||'')+'/5'],
-    ['Stage', state.stage ? L.stage_labels[state.stage-1] : ''],
-    ['Network size', state.net_size ? NET_LABELS[state.net_size-1] : ''],
-    ['Network warmth', (state.net_warmth||'')+'/5'],
-    ['Voucher', state.voucher||''],
-    ['Investor mix', state.inv_mix||''],
-    ['Outreach method', (state.method||[]).join('; ')],
-    ['Follow-up system', state.followup||''],
+  const rows = [[L.csv_field, L.csv_value],
+    [L.csv_pronouns, state.pronouns||''],
+    [L.csv_role, state.role||''],
+    [L.csv_goal, state.goal||''],
+    [L.csv_deck, state.deck||''],
+    [L.csv_longlist, state.longlist||''],
+    [L.csv_pitch_confidence, (state.pitch_conf||'')+'/5'],
+    [L.csv_stage, state.stage ? L.stage_labels[state.stage-1] : ''],
+    [L.csv_network_size, state.net_size ? NET_LABELS[state.net_size-1] : ''],
+    [L.csv_network_warmth, (state.net_warmth||'')+'/5'],
+    [L.csv_voucher, state.voucher||''],
+    [L.csv_investor_mix, state.inv_mix||''],
+    [L.csv_outreach_method, (state.method||[]).join('; ')],
+    [L.csv_followup_system, state.followup||''],
   ];
   const csv = rows.map(r => r.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const blob = new Blob([csv], {type:'text/csv'});
@@ -1317,16 +1651,16 @@ function exportCSV() {
 }
 function exportClip() {
   const lines = [
-    'NETWORKING CANVAS SUMMARY', '='.repeat(30),
-    'Pronouns: ' + (state.pronouns||''), 'Role: ' + (state.role||''),
-    'Goal: ' + (state.goal||''), 'Pitch deck: ' + (state.deck||''),
-    'Longlist: ' + (state.longlist||''), 'Network warmth: ' + (state.net_warmth||'')+'/5',
-    'Voucher: ' + (state.voucher||''), 'Follow-up: ' + (state.followup||''),
+    L.clip_title, '='.repeat(30),
+    L.clip_pronouns + (state.pronouns||''), L.clip_role + (state.role||''),
+    L.clip_goal + (state.goal||''), L.clip_deck + (state.deck||''),
+    L.clip_longlist + (state.longlist||''), L.clip_warmth + (state.net_warmth||'')+'/5',
+    L.clip_voucher + (state.voucher||''), L.clip_followup + (state.followup||''),
     '='.repeat(30), 'Brandenburg University of Technology Cottbus–Senftenberg'
   ];
   navigator.clipboard.writeText(lines.join('\n'))
-    .then(() => toast('Summary copied'))
-    .catch(() => toast('Use print to save'));
+    .then(() => toast(L.toast_summary_copied))
+    .catch(() => toast(L.toast_use_print));
 }
 function toast(msg) {
   const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
@@ -1340,4 +1674,3 @@ window.addEventListener('load', () => {
 </script>
 </body>
 </html>
- 
