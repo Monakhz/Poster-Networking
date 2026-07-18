@@ -566,7 +566,30 @@ body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);mi
       <div class="privacy-note"><span class="lock-ico">&#128274;</span><span data-t="privacy_note"></span></div>
       <div class="nav-row">
         <button class="btn-back" onclick="goBack()">&#8592;</button>
-        <button class="btn-next" id="nx19" onclick="goToFinal()" data-t="btn_view_insights"></button>
+        <button class="btn-next" id="nx19" onclick="nextFromPipeline()" data-t="btn_continue"></button>
+      </div>
+    </div>
+    <!-- F21: Self-reflection (self-image + learning loop) -->
+    <div class="frame" id="f21" data-sec="s_reflection">
+      <div class="q-label" data-t="q_self_image"></div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick(this,'self_image',0)" data-t="opt_self_image_0"></button>
+        <button class="choice-btn" onclick="pick(this,'self_image',1)" data-t="opt_self_image_1"></button>
+        <button class="choice-btn" onclick="pick(this,'self_image',2)" data-t="opt_self_image_2"></button>
+      </div>
+      <textarea class="text-field" rows="2" style="margin-top:12px;" oninput="state.self_image_reflection=this.value" data-ph="ph_self_image_reflection"></textarea>
+      <div class="sub-q">
+        <div class="sub-q-label" data-t="q_reflect_loop"></div>
+        <div class="choices">
+          <button class="choice-btn" onclick="pick(this,'reflect_loop',0)" data-t="opt_reflect_loop_0"></button>
+          <button class="choice-btn" onclick="pick(this,'reflect_loop',1)" data-t="opt_reflect_loop_1"></button>
+          <button class="choice-btn" onclick="pick(this,'reflect_loop',2)" data-t="opt_reflect_loop_2"></button>
+        </div>
+        <textarea class="text-field" rows="2" style="margin-top:12px;" oninput="state.reflect_loop_reflection=this.value" data-ph="ph_reflect_loop_reflection"></textarea>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&#8592;</button>
+        <button class="btn-next" id="nx21" onclick="goToFinal()" data-t="btn_view_insights"></button>
       </div>
     </div>
     <!-- F20: FINAL PAGE -->
@@ -635,7 +658,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);mi
           <button class="star-btn" onclick="setRating(4)" data-val="4">&#9733;</button>
           <button class="star-btn" onclick="setRating(5)" data-val="5">&#9733;</button>
         </div>
-        <div class="privacy-note"><span data-t="rating_privacy_note"></span></div>
+        <textarea class="text-field" rows="3" style="margin-top:14px;" oninput="feedbackComment=this.value" data-ph="ph_comment"></textarea>
+        <div style="font-size:11px;color:var(--ink-light);margin-top:6px;line-height:1.5;" data-t="comment_hint"></div>
+        <div class="privacy-note" style="margin-top:12px;"><span data-t="rating_privacy_note"></span></div>
         <button class="btn-next" id="submit-rating-btn" onclick="submitRating()" disabled style="margin-top:12px;" data-t="btn_submit_rating"></button>
       </div>
       <div style="font-size:11px;color:var(--ink-light);text-align:center;margin-top:16px;line-height:1.6;">Brandenburg University of Technology Cottbus–Senftenberg<br>Gendered Entrepreneurial Networking Project</div>
@@ -649,7 +674,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);mi
 // ═══════════════════════════════════════════════
 const T = {
   en: {
-    h_title:"Fundraising Networking Canvas",
+    h_title:"Warm Introduction Readiness Scan",
     s_about:"Let's get to know each other",
     s_ready:"Fundraising readiness",
     s_target:"Investor targeting",
@@ -795,7 +820,9 @@ const T = {
     btn_pdf:"Save as PDF", btn_csv:"Export CSV", btn_copy:"Copy summary",
     lbl_rate_tool:"Rate this tool",
     q_rate_tool_sub:"How helpful was this tool, or might it be, for your fundraising networking?",
-    rating_privacy_note:"If you submit a rating, we save only your rating and the pronouns you chose at the start of this canvas — nothing else. This is the only data we collect, and it's used only to improve future versions of this tool.",
+    rating_privacy_note:"If you submit a rating, we save only your rating, the optional comment you leave, and the pronouns you chose at the start of this canvas — nothing else. This is the only data we collect, and it's used only to improve future versions of this tool.",
+    ph_comment:"Leave a comment for us, if you like ❤️",
+    comment_hint:"Your feedback helps us improve this non-commercial academic tool. Please do not include any personal or identifying information in your comment.",
     btn_submit_rating:"Submit rating",
     toast_rating_thanks:"Thanks for your rating!",
     toast_rating_unconfigured:"Thanks! (Rating form isn't connected yet — ask the site owner to finish setup.)",
@@ -828,12 +855,19 @@ const T = {
     clip_warmth:"Network warmth: ", clip_voucher:"Voucher: ", clip_followup:"Follow-up: ",
     toast_summary_copied:"Summary copied", toast_use_print:"Use print to save",
     lbl_you:"You", tpl_people_count:"{n} people", tpl_contacts_count:"{n} contacts", tpl_network_label:"{warmth} network",
+    s_reflection:"Self-reflection",
+    q_self_image:"Do you see yourself as someone who can actively build investor relationships and ask for warm introductions?",
+    opt_self_image_0:"Strongly limiting self-image", opt_self_image_1:"Mixed self-image", opt_self_image_2:"Empowered self-image",
+    ph_self_image_reflection:"Optional: Which inner sentences shape your self-image in fundraising?",
+    q_reflect_loop:"Do you regularly reflect on what worked, what did not work, and what you will test next?",
+    opt_reflect_loop_0:"No clear reflection or experiments", opt_reflect_loop_1:"Some reflection and occasional experiments", opt_reflect_loop_2:"Explicit and regular learning loop",
+    ph_reflect_loop_reflection:"Optional: Which two or three small experiments will you try next — with your pitch, deck, or outreach approach?",
   }
 };
 // German translation
 T.de = {
   ...T.en,
-  h_title:"Netzwerk-Canvas für Fundraising",
+  h_title:"Bereitschaftscheck für warme Vorstellungen",
   s_about:"Lernen wir uns kennen",
   s_ready:"Fundraising-Bereitschaft",
   s_target:"Investorenansprache",
@@ -979,7 +1013,9 @@ T.de = {
   btn_pdf:"Als PDF speichern", btn_csv:"Als CSV exportieren", btn_copy:"Zusammenfassung kopieren",
   lbl_rate_tool:"Bewerte dieses Tool",
   q_rate_tool_sub:"Wie hilfreich war (oder könnte) dieses Tool für dein Fundraising-Networking sein?",
-  rating_privacy_note:"Wenn du eine Bewertung abschickst, speichern wir nur deine Bewertung und die Pronomen, die du zu Beginn dieses Canvas ausgewählt hast — sonst nichts. Dies sind die einzigen Daten, die wir erfassen, und sie werden nur genutzt, um zukünftige Versionen dieses Tools zu verbessern.",
+  rating_privacy_note:"Wenn du eine Bewertung abschickst, speichern wir nur deine Bewertung, den optionalen Kommentar, den du hinterlässt, und die Pronomen, die du zu Beginn dieses Canvas ausgewählt hast — sonst nichts. Dies sind die einzigen Daten, die wir erfassen, und sie werden nur genutzt, um zukünftige Versionen dieses Tools zu verbessern.",
+  ph_comment:"Hinterlasse uns gerne einen Kommentar ❤️",
+  comment_hint:"Dein Feedback hilft uns, dieses nicht-kommerzielle akademische Tool zu verbessern. Bitte gib in deinem Kommentar keine persönlichen oder identifizierenden Informationen an.",
   btn_submit_rating:"Bewertung abschicken",
   toast_rating_thanks:"Danke für deine Bewertung!",
   toast_rating_unconfigured:"Danke! (Das Bewertungsformular ist noch nicht verbunden — bitte den Website-Betreiber informieren, die Einrichtung abzuschließen.)",
@@ -1012,11 +1048,18 @@ T.de = {
   clip_warmth:"Netzwerknähe: ", clip_voucher:"Bürgschaft: ", clip_followup:"Follow-up: ",
   toast_summary_copied:"Zusammenfassung kopiert", toast_use_print:"Zum Speichern die Druckfunktion nutzen",
   lbl_you:"Du", tpl_people_count:"{n} Personen", tpl_contacts_count:"{n} Kontakte", tpl_network_label:"Netzwerk: {warmth}",
+  s_reflection:"Selbstreflexion",
+  q_self_image:"Siehst du dich als jemanden, der aktiv Investorenbeziehungen aufbauen und um warme Vorstellungen bitten kann?",
+  opt_self_image_0:"Stark einschränkendes Selbstbild", opt_self_image_1:"Gemischtes Selbstbild", opt_self_image_2:"Gestärktes Selbstbild",
+  ph_self_image_reflection:"Optional: Welche inneren Sätze prägen dein Selbstbild beim Fundraising?",
+  q_reflect_loop:"Reflektierst du regelmäßig, was funktioniert hat, was nicht funktioniert hat, und was du als Nächstes ausprobieren wirst?",
+  opt_reflect_loop_0:"Keine klare Reflexion oder Experimente", opt_reflect_loop_1:"Etwas Reflexion und gelegentliche Experimente", opt_reflect_loop_2:"Ausdrücklicher, regelmäßiger Lernzyklus",
+  ph_reflect_loop_reflection:"Optional: Welche zwei oder drei kleinen Experimente wirst du als Nächstes ausprobieren — bei deinem Pitch, Deck oder deiner Ansprache?",
 };
 // Spanish translation
 T.es = {
   ...T.en,
-  h_title:"Canvas de Networking para Fundraising",
+  h_title:"Escáner de Preparación para Introducciones Cálidas",
   s_about:"Vamos a conocernos",
   s_ready:"Preparación para el fundraising",
   s_target:"Selección de inversores",
@@ -1162,7 +1205,9 @@ T.es = {
   btn_pdf:"Guardar como PDF", btn_csv:"Exportar CSV", btn_copy:"Copiar resumen",
   lbl_rate_tool:"Valora esta herramienta",
   q_rate_tool_sub:"¿Qué tan útil ha sido, o podría ser, esta herramienta para tu networking de fundraising?",
-  rating_privacy_note:"Si envías una valoración, solo guardamos tu valoración y los pronombres que elegiste al inicio de este canvas — nada más. Estos son los únicos datos que recopilamos, y se usan solo para mejorar futuras versiones de esta herramienta.",
+  rating_privacy_note:"Si envías una valoración, solo guardamos tu valoración, el comentario opcional que dejes y los pronombres que elegiste al inicio de este canvas — nada más. Estos son los únicos datos que recopilamos, y se usan solo para mejorar futuras versiones de esta herramienta.",
+  ph_comment:"Déjanos un comentario, si quieres ❤️",
+  comment_hint:"Tus comentarios nos ayudan a mejorar esta herramienta académica sin fines comerciales. Por favor, no incluyas información personal o identificable en tu comentario.",
   btn_submit_rating:"Enviar valoración",
   toast_rating_thanks:"¡Gracias por tu valoración!",
   toast_rating_unconfigured:"¡Gracias! (El formulario de valoración todavía no está conectado — pide al propietario del sitio que termine la configuración.)",
@@ -1195,6 +1240,13 @@ T.es = {
   clip_warmth:"Cercanía de red: ", clip_voucher:"Recomendación: ", clip_followup:"Seguimiento: ",
   toast_summary_copied:"Resumen copiado", toast_use_print:"Usa la impresión para guardar",
   lbl_you:"Tú", tpl_people_count:"{n} personas", tpl_contacts_count:"{n} contactos", tpl_network_label:"Red: {warmth}",
+  s_reflection:"Autorreflexión",
+  q_self_image:"¿Te ves como alguien capaz de construir relaciones activas con inversores y pedir presentaciones cálidas?",
+  opt_self_image_0:"Autoimagen muy limitante", opt_self_image_1:"Autoimagen mixta", opt_self_image_2:"Autoimagen empoderada",
+  ph_self_image_reflection:"Opcional: ¿Qué frases internas moldean tu autoimagen en el fundraising?",
+  q_reflect_loop:"¿Reflexionas regularmente sobre qué funcionó, qué no funcionó y qué probarás a continuación?",
+  opt_reflect_loop_0:"Sin reflexión clara ni experimentos", opt_reflect_loop_1:"Algo de reflexión y experimentos ocasionales", opt_reflect_loop_2:"Ciclo de aprendizaje explícito y regular",
+  ph_reflect_loop_reflection:"Opcional: ¿Qué dos o tres pequeños experimentos probarás a continuación — en tu pitch, presentación o forma de contactar?",
 };
 // ═══════════════════════════════════════════════
 // STATE & LANG
@@ -1208,13 +1260,14 @@ let fromFinal = false;
 // Frames F1 (Role), F8 (Sector), F15 (Narrative) and F16 (Contacted count) were removed per request.
 // FRAME_ORDER lists the remaining frames in the order they're shown; navigation walks this array
 // by position rather than assuming frame numbers are contiguous.
-const FRAME_ORDER = [0,2,3,4,5,6,7,9,10,11,12,13,14,17,18,19,20];
+const FRAME_ORDER = [0,2,3,4,5,6,7,9,10,11,12,13,14,17,18,19,21,20];
 const FRAME_SECTIONS = {
   0:'s_about',2:'s_about',
   3:'s_ready',4:'s_ready',5:'s_ready',
   6:'s_target',7:'s_target',9:'s_target',
   10:'s_network',11:'s_network',12:'s_network',13:'s_network',14:'s_network',
   17:'s_pipeline',18:'s_pipeline',19:'s_pipeline',
+  21:'s_reflection',
   20:'s_insights'
 };
 function setLang(l) {
@@ -1336,6 +1389,10 @@ function goBack() {
   showFrame(FRAME_ORDER[pos - 1]);
 }
 function nextFromBridges() {
+  if (fromFinal) { fromFinal = false; showFrame(20); }
+  else goNext();
+}
+function nextFromPipeline() {
   if (fromFinal) { fromFinal = false; showFrame(20); }
   else goNext();
 }
@@ -1593,11 +1650,13 @@ function buildTodo() {
 // generate the link. Each field's entry.XXXXXXXXX id appears in that generated URL's query
 // string. The action URL is the same form URL but with "/viewform" replaced by "/formResponse".
 const GOOGLE_FORM_CONFIG = {
-  actionUrl: '', // e.g. 'https://docs.google.com/forms/d/e/1FAIpQLSxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/formResponse'
-  pronounsEntryId: '', // e.g. 'entry.123456789'
-  ratingEntryId: '', // e.g. 'entry.987654321'
+  actionUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfNHpaRj_91ZZAyXMmgioX9N7r-8C79aIqu46c-LU3cBbEqCQ/formResponse',
+  pronounsEntryId: 'entry.789617589',
+  ratingEntryId: 'entry.1514707376',
+  commentEntryId: '', // fill in once you've added a "Comment (optional)" question to the form — same "Get pre-filled link" trick as the others
 };
 let selectedRating = null;
+let feedbackComment = '';
 function setRating(n) {
   selectedRating = n;
   document.querySelectorAll('#star-row .star-btn').forEach(btn => {
@@ -1616,9 +1675,13 @@ function submitRating() {
     if (submitBtn) submitBtn.disabled = true;
     return;
   }
+  // Map the app's internal pronoun codes to the exact option text used in the Google Form,
+  // so the multiple-choice answer matches one of the form's predefined options.
+  const PRONOUN_FORM_LABELS = { she:'She/her', he:'He/him', they:'They/them', prefer_not:'prefer not to say' };
   const body = new URLSearchParams();
-  body.set(GOOGLE_FORM_CONFIG.pronounsEntryId, state.pronouns || '');
+  body.set(GOOGLE_FORM_CONFIG.pronounsEntryId, PRONOUN_FORM_LABELS[state.pronouns] || '');
   body.set(GOOGLE_FORM_CONFIG.ratingEntryId, String(selectedRating));
+  if (GOOGLE_FORM_CONFIG.commentEntryId) body.set(GOOGLE_FORM_CONFIG.commentEntryId, feedbackComment || '');
   // mode:'no-cors' means the response is opaque (we can't confirm success/failure from the browser) —
   // this is required because Google Forms doesn't return CORS headers for cross-origin submissions.
   fetch(GOOGLE_FORM_CONFIG.actionUrl, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
