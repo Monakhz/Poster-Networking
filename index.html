@@ -1,5 +1,3 @@
-
-Index · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -178,6 +176,18 @@ body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);mi
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:11px 20px;border-radius:99px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:opacity .26s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(42,33,24,.3);}
 .toast.show{opacity:1;}
 @media(max-width:480px){.q-label{font-size:18px;}.frame-wrap{padding:22px 14px 20px;}}
+/* PRINT / SAVE-AS-PDF — only the final results page is ever visible when this fires */
+.print-header,.print-date{display:none;}
+@media print{
+  body{background:#fff;}
+  .header,.section-strip,.step-pill,.prog-track,.nav-row,.export-row,.edit-link,.toast,#lang-screen{display:none !important;}
+  #rate-tool-section,#export-section{display:none !important;}
+  .frame-wrap{padding:0;max-width:100%;}
+  .print-header{display:block;font-family:'DM Serif Display',serif;font-size:20px;color:var(--clay-dark);margin-bottom:4px;}
+  .print-date{display:block;font-size:11px;color:var(--ink-light);margin-bottom:18px;}
+  .final-section{box-shadow:none;border:1px solid var(--sand-dark);break-inside:avoid;page-break-inside:avoid;}
+  .todo-cb,.todo-cb:checked{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
 </style>
 </head>
 <body>
@@ -596,6 +606,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);mi
     </div>
     <!-- F20: FINAL PAGE -->
     <div class="frame" id="f20" data-sec="s_insights">
+      <div class="print-header" id="print-header"></div>
+      <div class="print-date" id="print-date"></div>
       <!-- Network map -->
       <div class="final-section">
         <div class="final-section-title" data-t="lbl_network_map"></div>
@@ -640,8 +652,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);mi
         <div class="final-section-title" data-t="lbl_todo"></div>
         <div id="todo-list"></div>
       </div>
-      <!-- Export -->
-      <div class="final-section">
+      <!-- Export (buttons hidden in print — see .export-row print rule; heading hidden too since it'd be empty) -->
+      <div class="final-section" id="export-section">
         <div class="final-section-title" data-t="lbl_export"></div>
         <div class="export-row">
           <button class="exp-btn" onclick="exportPDF()" data-t="btn_pdf"></button>
@@ -649,8 +661,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);mi
           <button class="exp-btn" onclick="exportClip()" data-t="btn_copy"></button>
         </div>
       </div>
-      <!-- Rate this tool -->
-      <div class="final-section">
+      <!-- Rate this tool (excluded from PDF/print — see #rate-tool-section print rule) -->
+      <div class="final-section" id="rate-tool-section">
         <div class="final-section-title" data-t="lbl_rate_tool"></div>
         <div class="q-sub" data-t="q_rate_tool_sub" style="margin-bottom:14px;"></div>
         <div class="star-row" id="star-row">
@@ -852,6 +864,7 @@ const T = {
     csv_longlist:"Longlist", csv_pitch_confidence:"Pitch confidence", csv_stage:"Stage", csv_network_size:"Network size",
     csv_network_warmth:"Network warmth", csv_voucher:"Voucher", csv_investor_mix:"Investor mix",
     csv_outreach_method:"Outreach method", csv_followup_system:"Follow-up system",
+    csv_done:"Done", csv_task:"Task",
     clip_title:"NETWORKING CANVAS SUMMARY",
     clip_pronouns:"Pronouns: ", clip_role:"Role: ", clip_goal:"Goal: ", clip_deck:"Pitch deck: ", clip_longlist:"Longlist: ",
     clip_warmth:"Network warmth: ", clip_voucher:"Voucher: ", clip_followup:"Follow-up: ",
@@ -1045,6 +1058,7 @@ T.de = {
   csv_longlist:"Longlist", csv_pitch_confidence:"Pitch-Sicherheit", csv_stage:"Phase", csv_network_size:"Netzwerkgröße",
   csv_network_warmth:"Netzwerknähe", csv_voucher:"Bürgschaft", csv_investor_mix:"Investorenmischung",
   csv_outreach_method:"Ansprachemethode", csv_followup_system:"Follow-up-System",
+  csv_done:"Erledigt", csv_task:"Aufgabe",
   clip_title:"ZUSAMMENFASSUNG NETWORKING-CANVAS",
   clip_pronouns:"Pronomen: ", clip_role:"Rolle: ", clip_goal:"Ziel: ", clip_deck:"Pitch Deck: ", clip_longlist:"Longlist: ",
   clip_warmth:"Netzwerknähe: ", clip_voucher:"Bürgschaft: ", clip_followup:"Follow-up: ",
@@ -1237,6 +1251,7 @@ T.es = {
   csv_longlist:"Lista larga", csv_pitch_confidence:"Confianza en el pitch", csv_stage:"Etapa", csv_network_size:"Tamaño de la red",
   csv_network_warmth:"Cercanía de la red", csv_voucher:"Recomendación", csv_investor_mix:"Mezcla de inversores",
   csv_outreach_method:"Método de contacto", csv_followup_system:"Sistema de seguimiento",
+  csv_done:"Hecho", csv_task:"Tarea",
   clip_title:"RESUMEN DEL CANVAS DE NETWORKING",
   clip_pronouns:"Pronombres: ", clip_role:"Rol: ", clip_goal:"Objetivo: ", clip_deck:"Presentación: ", clip_longlist:"Lista larga: ",
   clip_warmth:"Cercanía de red: ", clip_voucher:"Recomendación: ", clip_followup:"Seguimiento: ",
@@ -1526,6 +1541,11 @@ function buildFinalPage() {
   buildBridgesSummary();
   buildPipelineSummary();
   buildTodo();
+  // Print/PDF-only header — hidden on screen, shown only via the @media print rules.
+  const ph = document.getElementById('print-header');
+  const pd = document.getElementById('print-date');
+  if (ph) ph.textContent = L.h_title + ' — ' + L.s_insights;
+  if (pd) pd.textContent = new Date().toLocaleDateString(lang);
 }
 function buildNetworkMap() {
   const svg = document.getElementById('final-svg');
@@ -1618,7 +1638,7 @@ function buildPipelineSummary() {
   });
   document.getElementById('pipeline-summary').innerHTML = count ? html : `<div style="font-size:13px;color:var(--ink-light);">${L.lbl_no_investors}</div>`;
 }
-function buildTodo() {
+function getTodoItems() {
   const todos = [];
   if (state.deck !== 'yes') todos.push(L.todo_finish_deck);
   if (state.goal !== 'yes') todos.push(L.todo_set_goal);
@@ -1638,6 +1658,10 @@ function buildTodo() {
     if (name && action) todos.push(`${name}: ${action}`);
   });
   if (todos.length === 0) todos.push(L.todo_keep_going);
+  return todos;
+}
+function buildTodo() {
+  const todos = getTodoItems();
   document.getElementById('todo-list').innerHTML = todos.map(t =>
     `<div class="todo-item"><input type="checkbox" class="todo-cb"><div class="todo-lbl">${t}</div></div>`
   ).join('');
@@ -1709,6 +1733,10 @@ function exportCSV() {
     [L.csv_investor_mix, state.inv_mix||''],
     [L.csv_outreach_method, (state.method||[]).join('; ')],
     [L.csv_followup_system, state.followup||''],
+    [], // blank separator row before the to-do checklist
+    [L.lbl_todo],
+    [L.csv_done, L.csv_task],
+    ...getTodoItems().map(t => ['☐', t]),
   ];
   const csv = rows.map(r => r.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const blob = new Blob([csv], {type:'text/csv'});
